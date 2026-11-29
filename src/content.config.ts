@@ -53,7 +53,7 @@ const expertises = defineCollection({
 const realisations = defineCollection({
   loader: glob({ pattern: '**/[!_]*.md', base: './src/content/realisations' }),
   schema: z.object({
-    ordre: z.number(), // ordre d'affichage : les réalisations IA en premier
+    ordre: z.number(), // ordre d'affichage sur /realisations
     pilier: z.enum(['ia', 'automatisation', 'logiciel']),
     secteur: z.string(),
     origine: z.enum(['miroir-info', 'direction']),

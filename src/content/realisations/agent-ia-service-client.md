@@ -1,12 +1,12 @@
 ---
 # À COMPLÉTER : confirmer l'origine du projet et l'autorisation de le présenter, même anonymisé.
-ordre: 2
+ordre: 1
 pilier: ia
 secteur: E-commerce
 origine: direction
 illustration: agent
 titreCarte: Un agent IA connecté au service client
-resume: Un agent sur WhatsApp qui consulte le CRM et le suivi des expéditions pour répondre aux clients.
+resume: Un agent qui consulte le CRM et le suivi des expéditions pour répondre aux clients.
 titreSeo: Agent IA pour le service client e-commerce
 description: "Un agent IA accessible sur WhatsApp, connecté au CRM et au suivi des expéditions, qui répond aux demandes récurrentes des clients d'un site e-commerce."
 titre: Un agent IA connecté aux outils du service client

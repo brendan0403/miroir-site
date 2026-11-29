@@ -1,7 +1,7 @@
 ---
 # À COMPLÉTER : confirmer l'origine du projet (Miroir Info ou expérience de l'équipe dirigeante)
 # et l'autorisation de le présenter, même anonymisé.
-ordre: 1
+ordre: 3
 pilier: ia
 secteur: Télécommunications
 origine: direction

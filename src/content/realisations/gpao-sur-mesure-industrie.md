@@ -1,7 +1,7 @@
 ---
 # Réalisation historique de Miroir Info. À COMPLÉTER : vérifier les modules réellement développés,
 # puis passer fonctionnalitesAConfirmer à false.
-ordre: 6
+ordre: 2
 pilier: logiciel
 secteur: Industrie
 origine: miroir-info

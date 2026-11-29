@@ -1,6 +1,6 @@
 ---
 # Projet issu de l'expérience de l'équipe dirigeante (SliceWin). À COMPLÉTER : confirmer la présentation.
-ordre: 4
+ordre: 6
 pilier: logiciel
 secteur: Sport et loisirs
 origine: direction

@@ -1,6 +1,6 @@
 ---
 # À COMPLÉTER : confirmer l'origine du projet et l'autorisation de le présenter, même anonymisé.
-ordre: 3
+ordre: 5
 pilier: automatisation
 secteur: E-commerce
 origine: direction

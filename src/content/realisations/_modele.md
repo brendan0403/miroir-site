@@ -2,7 +2,7 @@
 # MODÈLE : ce fichier est ignoré (son nom commence par « _ »). Copiez-le sous un nouveau nom,
 # par exemple mon-projet.md : la page sera publiée à l'adresse /realisations/mon-projet.
 # Règles : client anonyme (activité seulement), aucun témoignage inventé, aucun chiffre non mesuré.
-ordre: 99 # ordre d'affichage, les réalisations IA en premier
+ordre: 99 # ordre d'affichage sur /realisations
 pilier: ia # ia | automatisation | logiciel
 secteur: Négoce et grossistes
 origine: miroir-info # miroir-info (réalisation historique) | direction (expérience de l'équipe dirigeante)
