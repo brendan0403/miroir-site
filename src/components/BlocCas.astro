@@ -9,17 +9,20 @@ interface Props {
 }
 const { titre, client, resultat, secteur, href } = Astro.props;
 const Balise = href ? 'a' : 'article';
+const avecIllustration = Astro.slots.has('illustration');
 ---
 
 <Balise
   href={href}
   class:list={[
-    'flex h-full flex-col rounded-carte border border-ligne bg-blanc p-7 transition',
+    'flex h-full flex-col rounded-carte border border-ligne bg-blanc transition',
+    avecIllustration ? 'p-5' : 'p-7',
     href && 'hover:border-encre/25 hover:shadow-carte-survol',
   ]}
 >
+  <slot name="illustration" />
   {secteur && <p class="text-xs font-semibold uppercase tracking-wider text-brume">{secteur}</p>}
-  <h3 class="mt-3 text-lg font-bold leading-snug">{titre}</h3>
-  <p class="mt-2 text-sm text-ardoise">{client}</p>
-  <p class="mt-auto border-t border-ligne pt-5 font-display text-xl font-bold text-reflet">{resultat}</p>
+  <h3 class:list={['mt-3 font-bold leading-snug', avecIllustration ? 'text-base' : 'text-lg']}>{titre}</h3>
+  <p class:list={['text-sm text-ardoise', avecIllustration ? 'mt-1.5 mb-3' : 'mt-2']}>{client}</p>
+  <p class:list={['mt-auto border-t border-ligne font-display font-bold text-reflet', avecIllustration ? 'pt-3 text-base' : 'pt-5 text-xl']}>{resultat}</p>
 </Balise>

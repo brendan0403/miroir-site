@@ -1,0 +1,133 @@
+---
+export type Projet = 'commandes' | 'agents' | 'documents' | 'qualite' | 'integration' | 'modernisation';
+
+interface Props {
+  projet: Projet;
+}
+
+const { projet } = Astro.props;
+---
+
+<div class="bg-nuage" aria-hidden="true">
+  <svg viewBox="0 0 280 132" class="mx-auto block h-auto w-full max-w-sm" fill="none" focusable="false">
+    {projet === 'commandes' && (
+      <>
+        <path class="flux" d="M83 58h24m-5-5 5 5-5 5m71-5h24m-5-5 5 5-5 5" />
+        <rect class="papier" x="18" y="32" width="62" height="52" rx="9" />
+        <rect class="accent" x="110" y="32" width="60" height="52" rx="9" />
+        <rect class="papier" x="200" y="32" width="62" height="52" rx="9" />
+        <rect class="detail" x="34" y="48" width="30" height="20" rx="3" />
+        <path class="detail" d="m35 50 14 10 14-10" />
+        <path class="flux" d="M140 47v-5m-4 29h8m-9-14h.1m9.9 0h.1" />
+        <rect class="flux" x="126" y="47" width="28" height="20" rx="5" />
+        <rect class="detail" x="217" y="45" width="28" height="26" rx="3" />
+        <path class="detail" d="M217 53h28m-18 0v18m-10-9h28" />
+        <text x="49" y="105">E-mail</text>
+        <text x="140" y="105">Agent IA</text>
+        <text x="231" y="105">ERP</text>
+      </>
+    )}
+    {projet === 'agents' && (
+      <>
+        <path class="flux" d="M101 66h24m-5-5 5 5-5 5m40-5h18m-6-5 6 5-6 5" />
+        <rect class="accent" x="24" y="42" width="74" height="48" rx="9" />
+        <path class="flux" d="M47 54v-4m-4 26h8m-8-14h.1m7.9 0h.1" />
+        <rect class="flux" x="36" y="54" width="22" height="17" rx="4" />
+        <text x="76" y="70">IA</text>
+        <rect class="papier" x="128" y="53" width="29" height="26" rx="6" />
+        <path class="flux" d="m136 66 4 4 8-8" />
+        <rect class="papier" x="181" y="24" width="75" height="84" rx="9" />
+        <path class="detail" d="M181 48h75" />
+        <text x="218.5" y="41">Tâches</text>
+        <path class="flux" d="m192 60 3 3 5-5m-8 16 3 3 5-5m-8 16 3 3 5-5" />
+        <path class="detail" d="M208 61h35m-35 14h28m-28 14h32" />
+      </>
+    )}
+    {projet === 'documents' && (
+      <>
+        <path class="flux" d="M100 65h29m-5-5 5 5-5 5" />
+        <rect class="accent" x="35" y="26" width="52" height="64" rx="6" />
+        <rect class="papier" x="27" y="33" width="52" height="64" rx="6" />
+        <path class="detail" d="M39 49h16m-16 12h28m-28 10h28m-28 10h19" />
+        <text x="54" y="116">Documents</text>
+        <rect class="papier" x="134" y="24" width="119" height="81" rx="9" />
+        <rect class="accent" x="152" y="35" width="89" height="22" rx="6" />
+        <text x="196.5" y="50">Question</text>
+        <path class="flux" d="m147 74 3 3 5-5" />
+        <path class="detail" d="M162 75h72m-72 10h52" />
+        <text x="193" y="120">Réponse sourcée</text>
+      </>
+    )}
+    {projet === 'qualite' && (
+      <>
+        <rect class="ecran" x="18" y="20" width="144" height="92" rx="8" />
+        <rect class="accent" x="25" y="27" width="130" height="78" rx="4" />
+        <path class="detail" d="M37 90h106" />
+        <rect class="papier" x="47" y="51" width="29" height="25" rx="4" />
+        <rect class="papier" x="104" y="56" width="29" height="25" rx="4" />
+        <path class="detail" d="m117 57-4 8 8 3-4 6" />
+        <rect class="flux" x="42" y="46" width="39" height="35" rx="3" />
+        <rect class="anomalie" x="99" y="51" width="39" height="35" rx="3" />
+        <rect class="papier" x="174" y="34" width="91" height="26" rx="6" />
+        <rect class="papier" x="174" y="72" width="91" height="26" rx="6" />
+        <path class="flux" d="m183 47 3 3 5-6" />
+        <path class="anomalie" d="M187 80v5m0 4h.1" />
+        <text x="225" y="51">Conforme</text>
+        <text x="225" y="89">Anomalie</text>
+      </>
+    )}
+    {projet === 'integration' && (
+      <>
+        <path class="flux" d="M90 37h19q9 0 9 9v10m-28 39h19q9 0 9-9V76m44-10h24m-5-5 5 5-5 5" />
+        <rect class="papier" x="18" y="23" width="69" height="28" rx="6" />
+        <rect class="papier" x="18" y="81" width="69" height="28" rx="6" />
+        <text x="52.5" y="41">ERP</text>
+        <text x="52.5" y="99">CRM</text>
+        <rect class="accent" x="106" y="49" width="53" height="34" rx="8" />
+        <path class="flux" d="M122 62h20m-4-4 4 4-4 4m4 4h-20m4-4-4 4 4 4" />
+        <rect class="papier" x="189" y="47" width="73" height="38" rx="7" />
+        <text x="225.5" y="63">Outils</text>
+        <text x="225.5" y="76">internes</text>
+      </>
+    )}
+    {projet === 'modernisation' && (
+      <>
+        <path class="flux" d="M100 64h32m-5-5 5 5-5 5" />
+        <rect class="papier" x="18" y="38" width="78" height="53" rx="5" />
+        <path class="detail" d="M18 51h78m-67 11h47m-47 8h47m-47 8h47m-31-16v16m15-16v16" />
+        <rect class="papier" x="137" y="22" width="125" height="76" rx="7" />
+        <path class="detail" d="M137 39h125m-114-8h.1m6.9 0h.1m6.9 0h.1" />
+        <rect class="accent" x="146" y="46" width="28" height="43" rx="3" />
+        <rect class="accent" x="181" y="46" width="72" height="16" rx="3" />
+        <path class="detail" d="M152 55h16m-16 8h11m-11 8h14m19 0h64m-64 8h52m-52 8h59" />
+        <text x="57" y="117">Ancien outil</text>
+        <text x="199.5" y="117">Application web</text>
+      </>
+    )}
+  </svg>
+</div>
+
+<style>
+  svg {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .papier {
+    fill: var(--color-blanc);
+    stroke: var(--color-ligne);
+  }
+
+  .accent { fill: var(--color-reflet-doux); }
+  .ecran { fill: var(--color-encre); }
+  .detail { stroke: var(--color-ardoise); }
+  .flux { stroke: var(--color-reflet); }
+  .anomalie { stroke: var(--color-cuivre); }
+
+  text {
+    fill: var(--color-encre);
+    font: 600 11px var(--font-sans);
+    text-anchor: middle;
+  }
+</style>

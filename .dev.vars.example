@@ -1,0 +1,4 @@
+# Copiez ce fichier en .dev.vars (non versionné) pour tester le formulaire en local.
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+CONTACT_DESTINATAIRES=vous@exemple.fr,autre@exemple.fr
+CONTACT_EXPEDITEUR=Site Miroir <site@slicewin.com>

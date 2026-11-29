@@ -17,7 +17,7 @@ const libelle = 'text-sm font-medium text-encre';
   <EnTetePage
     surtitre="Contact"
     titre="Échangeons sur vos projets"
-    texte="Un premier diagnostic de 30 à 60 minutes, offert et sans engagement, avec la direction de votre entreprise."
+    texte="Un premier diagnostic de 30 à 60 minutes, offert et sans engagement."
   />
 
   <Section>
@@ -35,10 +35,12 @@ const libelle = 'text-sm font-medium text-encre';
           <input name="entreprise" required autocomplete="organization" class={champ} /></label>
         <label class="sm:col-span-1"><span class={libelle}>E-mail professionnel</span>
           <input name="email" type="email" required autocomplete="email" class={champ} /></label>
-        <label class="sm:col-span-1"><span class={libelle}>Téléphone <span class="text-brume">(facultatif)</span></span>
-          <input name="telephone" type="tel" autocomplete="tel" class={champ} /></label>
-        <label class="sm:col-span-2"><span class={libelle}>Votre projet ou votre besoin</span>
-          <textarea name="message" rows="6" required class={champ} placeholder="Par exemple : nous ressaisissons chaque jour les commandes reçues par e-mail dans notre ERP."></textarea></label>
+        <label class="sm:col-span-1"><span class={libelle}>Téléphone</span>
+          <input name="telephone" type="tel" required autocomplete="tel" class={champ} /></label>
+        <label class="sm:col-span-2"><span class={libelle}>Votre projet ou votre besoin <span class="text-brume">(facultatif)</span></span>
+          <textarea name="message" rows="6" class={champ} placeholder="Présentez-nous votre activité, vos enjeux ou les projets que vous souhaitez explorer."></textarea></label>
+        <!-- Piège à robots : invisible pour les visiteurs -->
+        <label class="hidden" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
         <p class="text-xs text-brume sm:col-span-2">
           Vos informations servent uniquement à vous recontacter au sujet de votre demande. Voir les <a href="/mentions-legales" class="underline">mentions légales</a>.
         </p>
@@ -46,6 +48,7 @@ const libelle = 'text-sm font-medium text-encre';
           <button type="submit" class="inline-flex items-center gap-2 rounded-bouton bg-reflet px-6 py-3 text-sm font-semibold text-blanc transition-colors hover:bg-reflet-fonce">
             Envoyer ma demande <Icone nom="fleche" taille={16} />
           </button>
+          <p id="formulaire-statut" class="mt-4 hidden text-sm" role="status"></p>
         </div>
       </form>
 
@@ -68,22 +71,51 @@ const libelle = 'text-sm font-medium text-encre';
 </BaseLayout>
 
 <script>
-  // Sans service de formulaire configuré, on ouvre la messagerie du visiteur avec la demande pré-remplie.
+  // Envoi du formulaire : vers la fonction /api/contact (e-mail via Resend) si elle est configurée.
+  // Si elle est absente ou injoignable (par exemple avec npm run dev), on ouvre la messagerie du visiteur.
   const form = document.querySelector<HTMLFormElement>('#formulaire-contact');
-  if (form && !form.getAttribute('action')) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const sujet = `Demande de contact : ${d.get('entreprise')}`;
-      const corps = [
-        `Nom : ${d.get('nom')}`,
-        `Entreprise : ${d.get('entreprise')}`,
-        `E-mail : ${d.get('email')}`,
-        `Téléphone : ${d.get('telephone') || '-'}`,
-        '',
-        String(d.get('message')),
-      ].join('\n');
-      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
-    });
-  }
+  const statut = document.querySelector<HTMLParagraphElement>('#formulaire-statut');
+
+  const ouvrirMessagerie = (d: FormData) => {
+    const sujet = `Demande de contact : ${d.get('entreprise')}`;
+    const corps = [
+      `Nom : ${d.get('nom')}`,
+      `Entreprise : ${d.get('entreprise')}`,
+      `E-mail : ${d.get('email')}`,
+      `Téléphone : ${d.get('telephone')}`,
+      '',
+      String(d.get('message') || ''),
+    ].join('\n');
+    window.location.href = `mailto:${form?.dataset.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+  };
+
+  const afficher = (texte: string, erreur = false) => {
+    if (!statut) return;
+    statut.textContent = texte;
+    statut.classList.remove('hidden');
+    statut.classList.toggle('text-cuivre', erreur);
+    statut.classList.toggle('text-reflet-fonce', !erreur);
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const action = form.getAttribute('action');
+    if (!action) return ouvrirMessagerie(d);
+
+    const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (bouton) bouton.disabled = true;
+    try {
+      const r = await fetch(action, { method: 'POST', body: d });
+      if (r.status === 404 || r.status === 405) return ouvrirMessagerie(d);
+      const res = (await r.json().catch(() => ({}))) as { ok?: boolean };
+      if (!r.ok || !res.ok) throw new Error();
+      form.reset();
+      afficher('Merci, votre demande est bien envoyée. Nous vous recontactons sous un jour ouvré.');
+    } catch {
+      afficher(`L’envoi n’a pas abouti. Écrivez-nous directement à ${form.dataset.email}.`, true);
+    } finally {
+      if (bouton) bouton.disabled = false;
+    }
+  });
 </script>

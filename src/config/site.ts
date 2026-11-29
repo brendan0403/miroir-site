@@ -11,13 +11,13 @@ export const site = {
   anneeCreation: 1994, // À COMPLÉTER : année de création réelle de Miroir Info
   contact: {
     email: 'contact@miroir.fr', // À COMPLÉTER
-    telephone: '', // À COMPLÉTER, ex. '+33 1 23 45 67 89'
+    telephone: '06 70 36 58 75',
     ville: '', // À COMPLÉTER, ex. 'Lyon'
     // Lien de prise de rendez-vous (Cal.com, Calendly...). Laisser vide pour le masquer.
     rendezVous: '',
-    // Point de réception du formulaire de contact (Formspree, Web3Forms, Netlify Forms...).
-    // Laisser vide : le formulaire ouvre alors la messagerie du visiteur.
-    formulaireAction: '',
+    // Point de réception du formulaire de contact : fonction functions/api/contact.ts
+    // (Cloudflare Pages + Resend). Laisser vide : le formulaire ouvre la messagerie du visiteur.
+    formulaireAction: '/api/contact',
   },
   linkedin: '', // À COMPLÉTER
 };
@@ -42,7 +42,7 @@ export const piliers = [
     titre: 'Intelligence artificielle',
     sousTitre: 'Agents et applications IA',
     texte:
-      "Agents métier, assistants internes, analyse de documents et d'images : l'IA appliquée à vos données et à vos processus.",
+      "Agents autonomes, assistants internes, analyse de documents et d'images : l'IA appliquée à vos données et à vos processus.",
     icone: 'ia',
     href: '/expertises/agents-ia',
   },
@@ -60,7 +60,7 @@ export const piliers = [
     titre: 'Logiciel sur mesure',
     sousTitre: 'Applications métier',
     texte:
-      'Applications web et mobiles, modernisation de vos logiciels historiques et alternatives aux SaaS mal adaptés.',
+      'Applications web et mobiles, modernisation de vos outils et alternatives aux logiciels par abonnement coûteux et mal adaptés.',
     icone: 'logiciel',
     href: '/expertises/developpement-sur-mesure',
   },
@@ -72,7 +72,7 @@ export const demarche = [
     etape: '01',
     titre: 'Diagnostic offert',
     duree: '30 à 60 minutes',
-    texte: 'Un échange avec la direction pour comprendre vos enjeux et repérer les premières opportunités.',
+    texte: 'Un échange pour comprendre vos enjeux et repérer les premières opportunités.',
   },
   {
     etape: '02',
@@ -89,7 +89,7 @@ export const demarche = [
   {
     etape: '04',
     titre: 'Accompagnement',
-    duree: 'Abonnement mensuel',
+    duree: 'Dans la durée',
     texte: 'Maintenance, supervision, évolutions et conseil pour que la solution continue de produire des résultats.',
   },
 ] as const;
