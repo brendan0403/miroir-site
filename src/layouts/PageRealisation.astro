@@ -25,7 +25,6 @@ const d = realisation.data;
 const dev = import.meta.env.DEV;
 const chiffres = d.chiffres.filter((c) => c.verifie || dev);
 const afficherFonctionnalites = !d.fonctionnalitesAConfirmer || dev;
-const aValider = 'ml-2 inline-block rounded-full px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wider ring-1 ring-cuivre text-cuivre';
 ---
 
 <BaseLayout titre={d.titreSeo} description={d.description} noindex={d.brouillon}>
@@ -46,7 +45,6 @@ const aValider = 'ml-2 inline-block rounded-full px-2 py-0.5 align-middle text-[
           <div>
             <p class="font-display text-4xl font-extrabold text-reflet">
               {c.valeur}
-              {!c.verifie && <span class={aValider}>À valider</span>}
             </p>
             <p class="mt-1 text-ardoise">{c.libelle}</p>
           </div>
@@ -84,7 +82,6 @@ const aValider = 'ml-2 inline-block rounded-full px-2 py-0.5 align-middle text-[
         <div>
           <h2 class="text-3xl font-bold sm:text-4xl">
             {d.fonctionnalitesAConfirmer ? 'Périmètre fonctionnel' : 'Fonctionnalités principales'}
-            {d.fonctionnalitesAConfirmer && <span class={aValider}>À confirmer</span>}
           </h2>
           <ul class:list={['mt-8 grid gap-4', d.approche.length === 0 && 'sm:grid-cols-2']}>
             {d.fonctionnalites.map((f) => (
