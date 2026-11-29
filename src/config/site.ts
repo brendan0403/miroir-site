@@ -60,7 +60,7 @@ export const piliers = [
     titre: 'Logiciel sur mesure',
     sousTitre: 'Applications métier',
     texte:
-      'Applications web et mobiles, modernisation de vos outils et alternatives aux logiciels par abonnement coûteux et mal adaptés.',
+      'Applications web et mobiles, modernisation de vos outils et alternatives sur mesure aux logiciels par abonnement.',
     icone: 'logiciel',
     href: '/expertises/developpement-sur-mesure',
   },
