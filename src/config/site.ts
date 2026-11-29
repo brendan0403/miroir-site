@@ -8,15 +8,15 @@ export const site = {
   url: 'https://miroir.fr',
   promesse:
     "Nous accompagnons les PME dans leur transformation numérique grâce à l'intelligence artificielle, l'automatisation et la conception de logiciels sur mesure.",
-  anneeCreation: 1994, // À COMPLÉTER : année de création réelle de Miroir Info
+  anneeCreation: 1993, // société créée le 4 janvier 1993
   contact: {
-    email: 'contact@miroir.fr', // À COMPLÉTER
+    email: 'contact@miroir.fr',
     telephone: '06 70 36 58 75',
     ville: '', // À COMPLÉTER, ex. 'Lyon'
     // Lien de prise de rendez-vous (Cal.com, Calendly...). Laisser vide pour le masquer.
     rendezVous: '',
-    // Point de réception du formulaire de contact : fonction functions/api/contact.ts
-    // (Cloudflare Pages + Resend). Laisser vide : le formulaire ouvre la messagerie du visiteur.
+    // Point de réception du formulaire de contact : fonction netlify/functions/contact.mts
+    // (Netlify + Resend). Laisser vide : le formulaire ouvre la messagerie du visiteur.
     formulaireAction: '/api/contact',
   },
   linkedin: '', // À COMPLÉTER

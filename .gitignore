@@ -8,4 +8,5 @@ dist/
 .vscode/*
 !.vscode/extensions.json
 .dev.vars
+.netlify/
 .wrangler/

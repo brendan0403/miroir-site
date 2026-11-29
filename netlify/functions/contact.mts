@@ -1,25 +1,18 @@
 /**
- * Cloudflare Pages Function : reçoit le formulaire de contact (POST /api/contact)
+ * Netlify Function : reçoit le formulaire de contact (POST /api/contact)
  * et envoie la demande par e-mail via Resend.
  *
- * Variables d'environnement à définir dans Cloudflare Pages (Settings > Variables and Secrets),
- * et dans un fichier .dev.vars (non versionné) pour les essais en local :
+ * Variables d'environnement à définir dans Netlify (Site configuration > Environment variables),
+ * et dans un fichier .env (non versionné) pour les essais en local avec `netlify dev` :
  *   RESEND_API_KEY         clé API Resend (secret, jamais dans le code)
  *   CONTACT_DESTINATAIRES  adresses qui reçoivent les demandes, séparées par des virgules
  *   CONTACT_EXPEDITEUR     adresse d'envoi sur un domaine vérifié dans Resend,
- *                          ex. « Site Miroir <site@miroir.fr> »
+ *                          ex. « Site Miroir <site@slicewin.com> »
  */
 
-interface Env {
-  RESEND_API_KEY: string;
-  CONTACT_DESTINATAIRES: string;
-  CONTACT_EXPEDITEUR: string;
-}
+declare const Netlify: { env: { get(nom: string): string | undefined } };
 
-interface Contexte {
-  request: Request;
-  env: Env;
-}
+export const config = { path: '/api/contact', method: 'POST' };
 
 const reponse = (corps: Record<string, unknown>, statut = 200) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } });
@@ -27,7 +20,12 @@ const reponse = (corps: Record<string, unknown>, statut = 200) =>
 const echapper = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const onRequestPost = async ({ request, env }: Contexte): Promise<Response> => {
+export default async (request: Request): Promise<Response> => {
+  const env = {
+    RESEND_API_KEY: Netlify.env.get('RESEND_API_KEY') ?? '',
+    CONTACT_DESTINATAIRES: Netlify.env.get('CONTACT_DESTINATAIRES') ?? '',
+    CONTACT_EXPEDITEUR: Netlify.env.get('CONTACT_EXPEDITEUR') ?? '',
+  };
   if (!env.RESEND_API_KEY || !env.CONTACT_DESTINATAIRES || !env.CONTACT_EXPEDITEUR) {
     return reponse({ ok: false, erreur: 'configuration' }, 500);
   }

@@ -3,31 +3,60 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import EnTetePage from '@/components/EnTetePage.astro';
 import Section from '@/components/ui/Section.astro';
 import { site } from '@/config/site';
+
+const email = site.contact.email;
+const telephone = site.contact.telephone;
 ---
 
 <BaseLayout titre="Mentions légales" description="Mentions légales et politique de confidentialité du site miroir.fr, édité par Miroir Info." noindex>
   <EnTetePage surtitre="Informations légales" titre="Mentions légales" />
   <Section>
-    <!-- À COMPLÉTER avant la mise en ligne (obligation légale, loi LCEN et RGPD). -->
     <div class="prose-miroir max-w-3xl">
       <h2>Éditeur du site</h2>
       <p>
-        {site.raisonSociale}, [forme juridique] au capital de [montant] €<br />
-        Siège social : [adresse]<br />
-        RCS [ville] [numéro] · SIRET [numéro] · TVA intracommunautaire [numéro]<br />
-        Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        Le site miroir.fr est édité par MIROIR INFO, société à responsabilité limitée (SARL) au capital social de 7 622,45 €.
       </p>
-      <p>Directeur de la publication : [nom].</p>
+      <ul>
+        <li>Siège social : 5 rue de la Fontaine, 77290 Compans, France</li>
+        <li>SIREN : 389 652 348</li>
+        <li>SIRET : 389 652 348 00019</li>
+        <li>RCS : Meaux 389 652 348</li>
+        <li>TVA intracommunautaire : FR65389652348</li>
+        <li>Code APE : 62.02A</li>
+        <li>E-mail : <a href={`mailto:${email}`}>{email}</a></li>
+        {telephone && <li>Téléphone : <a href={`tel:${telephone.replace(/\s/g, '')}`}>{telephone}</a></li>}
+      </ul>
+
+      <h2>Directeur de la publication</h2>
+      <p>Michel ROBERT, gérant de MIROIR INFO.</p>
 
       <h2>Hébergement</h2>
-      <p>[Nom de l'hébergeur, adresse et téléphone : Cloudflare, Netlify ou Vercel selon le choix retenu.]</p>
+      <p>
+        Le site est hébergé par Netlify, Inc.<br />
+        101 2nd Street, San Francisco, CA 94105, États-Unis.
+      </p>
+      <ul>
+        <li>Téléphone : +1 415 323 3482</li>
+        <li>Site internet : <a href="https://www.netlify.com">https://www.netlify.com</a></li>
+        <li>E-mail : <a href="mailto:support@netlify.com">support@netlify.com</a></li>
+      </ul>
 
       <h2>Données personnelles</h2>
       <p>
-        Les informations transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande
-        et ne sont pas cédées à des tiers. Elles sont conservées au maximum trois ans après le dernier contact.
-        Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données,
-        que vous pouvez exercer à l'adresse <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+        Les informations transmises via le formulaire de contact (nom, entreprise, e-mail, téléphone et message) sont
+        traitées par MIROIR INFO, responsable du traitement, dans le seul but de répondre à votre demande. Elles ne
+        sont ni vendues ni cédées à des tiers, et sont conservées au maximum trois ans après le dernier contact.
+      </p>
+      <p>
+        Pour assurer ce service, nous faisons appel à deux prestataires techniques : Netlify, Inc., qui héberge le
+        site, et Resend, qui achemine par e-mail les demandes envoyées depuis le formulaire. Ces prestataires sont
+        établis aux États-Unis. Les transferts de données correspondants sont encadrés par les garanties prévues par
+        le RGPD.
+      </p>
+      <p>
+        Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur
+        vos données, que vous pouvez exercer à l'adresse <a href={`mailto:${email}`}>{email}</a>. Vous pouvez
+        également adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).
       </p>
 
       <h2>Cookies</h2>
