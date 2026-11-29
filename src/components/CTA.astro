@@ -1,0 +1,29 @@
+---
+import Bouton from './ui/Bouton.astro';
+import { site } from '@/config/site';
+
+interface Props {
+  titre?: string;
+  texte?: string;
+}
+const {
+  titre = 'Parlons de vos projets',
+  texte = 'Un premier échange de 30 à 60 minutes, offert et sans engagement, pour identifier ce qui peut vous faire gagner du temps dès les prochains mois.',
+} = Astro.props;
+---
+
+<section class="bg-blanc py-20 sm:py-24">
+  <div class="conteneur">
+    <div class="relative overflow-hidden rounded-[1.5rem] bg-encre px-8 py-14 sm:px-14 sm:py-16">
+      <div aria-hidden="true" class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-reflet/30 blur-3xl"></div>
+      <div class="relative max-w-2xl">
+        <h2 class="text-3xl font-bold text-blanc sm:text-4xl">{titre}</h2>
+        <p class="mt-4 text-lg text-blanc/70">{texte}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Bouton href={site.contact.rendezVous || '/contact'} variante="clair" fleche>Planifier un diagnostic</Bouton>
+          <Bouton href={`mailto:${site.contact.email}`} class="!bg-transparent ring-1 ring-blanc/25 hover:ring-blanc/60">{site.contact.email}</Bouton>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

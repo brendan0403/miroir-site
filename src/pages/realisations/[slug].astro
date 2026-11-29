@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnTetePage from '@/components/EnTetePage.astro';
+import Section from '@/components/ui/Section.astro';
+import CTA from '@/components/CTA.astro';
+import { realisationsPubliees } from '@/lib/contenu';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await realisationsPubliees()).map((r) => ({ params: { slug: r.id }, props: { r } }));
+}
+
+const { r } = Astro.props;
+const { Content } = await render(r);
+---
+
+<BaseLayout titre={r.data.titre} description={r.data.description} noindex={r.data.brouillon}>
+  <EnTetePage surtitre={r.data.secteur} titre={r.data.titre} texte={r.data.client} />
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_18rem]">
+      <div class="prose-miroir max-w-3xl"><Content /></div>
+      <aside class="h-fit rounded-carte border border-ligne p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brume">Résultat</p>
+        <p class="mt-2 font-display text-2xl font-bold text-reflet">{r.data.resultat}</p>
+      </aside>
+    </div>
+  </Section>
+  <CTA />
+</BaseLayout>

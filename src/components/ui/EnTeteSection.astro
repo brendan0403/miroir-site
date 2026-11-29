@@ -1,0 +1,16 @@
+---
+interface Props {
+  surtitre?: string;
+  titre: string;
+  intro?: string;
+  centre?: boolean;
+  sombre?: boolean;
+}
+const { surtitre, titre, intro, centre = false, sombre = false } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', centre && 'mx-auto text-center']}>
+  {surtitre && <p class="surtitre">{surtitre}</p>}
+  <h2 class:list={['mt-3 text-3xl font-bold sm:text-4xl', sombre && 'text-blanc']}>{titre}</h2>
+  {intro && <p class:list={['mt-4 text-lg', sombre ? 'text-blanc/70' : 'text-ardoise']}>{intro}</p>}
+</div>

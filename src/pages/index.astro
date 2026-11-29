@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import EnTeteSection from '@/components/ui/EnTeteSection.astro';
+import CarteExpertise from '@/components/CarteExpertise.astro';
+import BlocCas from '@/components/BlocCas.astro';
+import Demarche from '@/components/Demarche.astro';
+import Secteurs from '@/components/Secteurs.astro';
+import CTA from '@/components/CTA.astro';
+import Bouton from '@/components/ui/Bouton.astro';
+import { piliers, site, anneesExperience } from '@/config/site';
+
+// Cas d'usage types présentés en rendez-vous. Pas de prix affichés sur le site.
+const casUsage = [
+  { titre: 'Agent IA traitant les commandes reçues par e-mail et PDF', secteur: 'Négoce et distribution', resultat: 'Fini la ressaisie' },
+  { titre: 'Application métier remplaçant des fichiers Excel', secteur: 'Industrie', resultat: 'Une seule source de vérité' },
+  { titre: 'Refonte d’une application Access en application web', secteur: 'Tous secteurs', resultat: 'Accessible partout' },
+];
+---
+
+<BaseLayout
+  titre="Miroir | IA, automatisation et logiciel sur mesure pour les PME"
+  description="Miroir conçoit et déploie des solutions d'intelligence artificielle, d'automatisation et des logiciels sur mesure pour les PME industrielles et de distribution."
+>
+  <Hero
+    surtitre="IA · Automatisation · Logiciel"
+    titre="La technologie au service de votre performance."
+    texte="Nous concevons et déployons des solutions d'intelligence artificielle, d'automatisation et des logiciels sur mesure pour les PME."
+    cta={{ libelle: 'Échangeons sur vos projets', href: '/contact' }}
+    ctaSecondaire={{ libelle: 'Nos expertises', href: '#expertises' }}
+  />
+
+  <Section id="expertises">
+    <EnTeteSection
+      surtitre="Nos expertises"
+      titre="Trois expertises, un seul interlocuteur"
+      intro="De l'audit à la maintenance, nous combinons IA, automatisation et développement pour des solutions qui s'intègrent à vos outils existants."
+    />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {piliers.map((p) => (
+        <CarteExpertise titre={p.titre} sousTitre={p.sousTitre} texte={p.texte} icone={p.icone} href={p.href} />
+      ))}
+    </div>
+  </Section>
+
+  <Section fond="encre">
+    <div class="grid gap-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-20">
+      <div>
+        <p class="font-display text-7xl font-extrabold text-blanc sm:text-8xl">{anneesExperience()}+ <span class="text-reflet">ans</span></p>
+        <p class="mt-3 text-lg text-blanc/70">Au service de l'informatique des PME</p>
+      </div>
+      <div class="max-w-xl">
+        <h2 class="text-2xl font-bold text-blanc sm:text-3xl">Une entreprise informatique historique, une nouvelle génération d'expertises</h2>
+        <p class="mt-4 leading-relaxed text-blanc/70">
+          Depuis {site.anneeCreation}, {site.raisonSociale} conçoit et maintient les logiciels de gestion de PME.
+          Cette connaissance du terrain et des systèmes existants est aujourd'hui au service de l'IA et de l'automatisation.
+        </p>
+        <Bouton href="/a-propos" variante="clair" fleche class="mt-8">Notre histoire</Bouton>
+      </div>
+    </div>
+  </Section>
+
+  <Section fond="nuage">
+    <EnTeteSection
+      surtitre="Pour qui"
+      titre="Des PME aux processus exigeants"
+      intro="Nous accompagnons des entreprises de 20 à 250 salariés, souvent sans équipe informatique dédiée, dans les secteurs où les flux de documents et de commandes pèsent le plus."
+    />
+    <div class="mt-12"><Secteurs /></div>
+  </Section>
+
+  <Section>
+    <EnTeteSection surtitre="Exemples de projets" titre="Ce que nous pouvons mettre en place chez vous" />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {casUsage.map((c) => <BlocCas titre={c.titre} client="Cas d'usage type" resultat={c.resultat} secteur={c.secteur} />)}
+    </div>
+  </Section>
+
+  <Section fond="nuage">
+    <EnTeteSection
+      surtitre="Notre démarche"
+      titre="Vous avancez par étapes"
+      intro="Chaque étape produit un résultat concret. Vous décidez ensuite de poursuivre ou non."
+    />
+    <div class="mt-12"><Demarche /></div>
+  </Section>
+
+  <CTA />
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+/** Enveloppe de section : espacement vertical et fond homogènes sur tout le site. */
+interface Props {
+  fond?: 'blanc' | 'nuage' | 'encre';
+  id?: string;
+  class?: string;
+}
+const { fond = 'blanc', id, class: classe } = Astro.props;
+const fonds = { blanc: 'bg-blanc', nuage: 'bg-nuage', encre: 'bg-encre text-blanc' };
+---
+
+<section id={id} class:list={['py-20 sm:py-24 scroll-mt-20', fonds[fond], classe]}>
+  <div class="conteneur">
+    <slot />
+  </div>
+</section>

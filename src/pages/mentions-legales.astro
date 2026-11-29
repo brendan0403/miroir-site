@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnTetePage from '@/components/EnTetePage.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout titre="Mentions légales" description="Mentions légales et politique de confidentialité du site miroir.fr, édité par Miroir Info." noindex>
+  <EnTetePage surtitre="Informations légales" titre="Mentions légales" />
+  <Section>
+    <!-- À COMPLÉTER avant la mise en ligne (obligation légale, loi LCEN et RGPD). -->
+    <div class="prose-miroir max-w-3xl">
+      <h2>Éditeur du site</h2>
+      <p>
+        {site.raisonSociale}, [forme juridique] au capital de [montant] €<br />
+        Siège social : [adresse]<br />
+        RCS [ville] [numéro] · SIRET [numéro] · TVA intracommunautaire [numéro]<br />
+        Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </p>
+      <p>Directeur de la publication : [nom].</p>
+
+      <h2>Hébergement</h2>
+      <p>[Nom de l'hébergeur, adresse et téléphone : Cloudflare, Netlify ou Vercel selon le choix retenu.]</p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Les informations transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande
+        et ne sont pas cédées à des tiers. Elles sont conservées au maximum trois ans après le dernier contact.
+        Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données,
+        que vous pouvez exercer à l'adresse <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise pas de cookies de suivi ou publicitaires.</p>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+/**
+ * Icône du site. Toutes les icônes passent par ce composant pour garder
+ * un trait et une taille homogènes. Ajoutez un nom ici plutôt que d'importer
+ * une icône Lucide directement dans une page.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Bot from '@lucide/astro/icons/bot';
+import Workflow from '@lucide/astro/icons/workflow';
+import CodeXml from '@lucide/astro/icons/code-xml';
+import Check from '@lucide/astro/icons/check';
+import Factory from '@lucide/astro/icons/factory';
+import Package from '@lucide/astro/icons/package';
+import Store from '@lucide/astro/icons/store';
+import HardHat from '@lucide/astro/icons/hard-hat';
+import Truck from '@lucide/astro/icons/truck';
+import Briefcase from '@lucide/astro/icons/briefcase';
+import Mail from '@lucide/astro/icons/mail';
+import Phone from '@lucide/astro/icons/phone';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Calendar from '@lucide/astro/icons/calendar';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import FileSearch from '@lucide/astro/icons/file-search';
+import MessagesSquare from '@lucide/astro/icons/messages-square';
+import Database from '@lucide/astro/icons/database';
+import Camera from '@lucide/astro/icons/camera';
+import Plug from '@lucide/astro/icons/plug';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+import Sheet from '@lucide/astro/icons/sheet';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Layers from '@lucide/astro/icons/layers';
+import Compass from '@lucide/astro/icons/compass';
+import Wrench from '@lucide/astro/icons/wrench';
+import Gauge from '@lucide/astro/icons/gauge';
+import Users from '@lucide/astro/icons/users';
+import Handshake from '@lucide/astro/icons/handshake';
+import FileText from '@lucide/astro/icons/file-text';
+
+const icones = {
+  fleche: ArrowRight,
+  ia: Bot,
+  automatisation: Workflow,
+  logiciel: CodeXml,
+  check: Check,
+  industrie: Factory,
+  distribution: Package,
+  negoce: Store,
+  btp: HardHat,
+  transport: Truck,
+  services: Briefcase,
+  email: Mail,
+  telephone: Phone,
+  lieu: MapPin,
+  agenda: Calendar,
+  menu: Menu,
+  fermer: X,
+  documents: FileSearch,
+  conversation: MessagesSquare,
+  donnees: Database,
+  photo: Camera,
+  integration: Plug,
+  synchronisation: RefreshCw,
+  tableur: Sheet,
+  securite: ShieldCheck,
+  couches: Layers,
+  strategie: Compass,
+  maintenance: Wrench,
+  performance: Gauge,
+  equipe: Users,
+  relation: Handshake,
+  fichier: FileText,
+} as const;
+
+export type NomIcone = keyof typeof icones;
+
+interface Props {
+  nom: NomIcone;
+  taille?: number;
+  class?: string;
+}
+
+const { nom, taille = 22, class: classe } = Astro.props;
+const Composant = icones[nom];
+---
+
+<Composant size={taille} stroke-width={1.75} class={classe} aria-hidden="true" />

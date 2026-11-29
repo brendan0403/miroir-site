@@ -1,0 +1,25 @@
+---
+/** Carte d'une réalisation ou d'un cas d'usage, avec son résultat chiffré. */
+interface Props {
+  titre: string;
+  client: string;
+  resultat: string;
+  secteur?: string;
+  href?: string;
+}
+const { titre, client, resultat, secteur, href } = Astro.props;
+const Balise = href ? 'a' : 'article';
+---
+
+<Balise
+  href={href}
+  class:list={[
+    'flex h-full flex-col rounded-carte border border-ligne bg-blanc p-7 transition',
+    href && 'hover:border-encre/25 hover:shadow-carte-survol',
+  ]}
+>
+  {secteur && <p class="text-xs font-semibold uppercase tracking-wider text-brume">{secteur}</p>}
+  <h3 class="mt-3 text-lg font-bold leading-snug">{titre}</h3>
+  <p class="mt-2 text-sm text-ardoise">{client}</p>
+  <p class="mt-auto border-t border-ligne pt-5 font-display text-xl font-bold text-reflet">{resultat}</p>
+</Balise>

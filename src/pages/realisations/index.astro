@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnTetePage from '@/components/EnTetePage.astro';
+import Section from '@/components/ui/Section.astro';
+import BlocCas from '@/components/BlocCas.astro';
+import CTA from '@/components/CTA.astro';
+import { realisationsPubliees } from '@/lib/contenu';
+
+const realisations = await realisationsPubliees();
+---
+
+<BaseLayout
+  titre="Réalisations et cas clients"
+  description="Projets d'intelligence artificielle, d'automatisation et de logiciel sur mesure réalisés par Miroir pour des PME industrielles et de distribution."
+>
+  <EnTetePage
+    surtitre="Réalisations"
+    titre="Des résultats concrets pour des PME"
+    texte="Quelques projets menés avec nos clients, présentés avec leur accord."
+  />
+
+  <Section>
+    {realisations.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {realisations.map((r) => (
+          <BlocCas titre={r.data.titre} client={r.data.client} resultat={r.data.resultat} secteur={r.data.secteur} href={`/realisations/${r.id}`} />
+        ))}
+      </div>
+    ) : (
+      <p class="max-w-2xl text-lg text-ardoise">
+        Nos premiers cas clients détaillés seront publiés prochainement. En attendant, nous vous présentons volontiers
+        des exemples de projets lors d'un premier échange.
+      </p>
+    )}
+  </Section>
+
+  <CTA />
+</BaseLayout>

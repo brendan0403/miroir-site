@@ -1,0 +1,35 @@
+---
+import Bouton from './ui/Bouton.astro';
+
+interface Props {
+  surtitre: string;
+  titre: string;
+  texte: string;
+  cta?: { libelle: string; href: string };
+  ctaSecondaire?: { libelle: string; href: string };
+}
+const { surtitre, titre, texte, cta, ctaSecondaire } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-ligne bg-blanc">
+  <!-- Reflet décoratif : deux dégradés symétriques, rappel du nom « miroir » -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-reflet-doux blur-3xl"></div>
+    <div class="absolute bottom-[-30%] right-[18%] h-[320px] w-[320px] rounded-full bg-nuage blur-2xl"></div>
+  </div>
+
+  <div class="conteneur relative py-20 sm:py-28 lg:py-32">
+    <div class="max-w-3xl">
+      <p class="surtitre">{surtitre}</p>
+      <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">{titre}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ardoise sm:text-xl">{texte}</p>
+      {(cta || ctaSecondaire) && (
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          {cta && <Bouton href={cta.href} fleche>{cta.libelle}</Bouton>}
+          {ctaSecondaire && <Bouton href={ctaSecondaire.href} variante="secondaire">{ctaSecondaire.libelle}</Bouton>}
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+
+/*
+ * Design system Miroir
+ * Toutes les couleurs, polices et rayons passent par ces jetons.
+ * N'utilisez pas de couleur Tailwind brute (blue-600, gray-500...) dans les pages.
+ */
+@theme {
+  /* Couleurs */
+  --color-encre: #0d1b2a;        /* texte principal, fonds sombres */
+  --color-encre-2: #1b2b3d;      /* survol sur fond sombre */
+  --color-ardoise: #4a5768;      /* texte secondaire */
+  --color-brume: #8a96a6;        /* texte tertiaire, mentions */
+  --color-ligne: #e3e7ed;        /* bordures, séparateurs */
+  --color-nuage: #f4f6f9;        /* fonds de section alternés */
+  --color-blanc: #ffffff;
+  --color-reflet: #2459e6;       /* accent principal : liens, boutons */
+  --color-reflet-fonce: #1a45b8; /* survol de l'accent */
+  --color-reflet-doux: #e9effd;  /* fonds d'icônes, badges */
+  --color-cuivre: #c2703d;       /* accent secondaire, à utiliser avec parcimonie */
+
+  /* Typographie */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Rayons */
+  --radius-carte: 1rem;
+  --radius-bouton: 0.625rem;
+
+  /* Ombres */
+  --shadow-carte: 0 1px 2px rgb(13 27 42 / 0.04), 0 8px 24px -12px rgb(13 27 42 / 0.12);
+  --shadow-carte-survol: 0 2px 4px rgb(13 27 42 / 0.05), 0 16px 40px -16px rgb(13 27 42 / 0.22);
+}
+
+@layer base {
+  html {
+    @apply bg-blanc text-encre font-sans antialiased;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-encre;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-reflet-doux; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-reflet; }
+}
+
+@utility conteneur {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility surtitre {
+  @apply text-xs font-semibold tracking-[0.18em] uppercase text-reflet;
+}
+
+/* Contenu Markdown rendu (corps des pages expertise et cas clients) */
+@utility prose-miroir {
+  @apply text-ardoise leading-relaxed;
+  & h2 { @apply mt-12 mb-4 text-2xl font-bold; }
+  & h3 { @apply mt-8 mb-3 text-xl font-semibold; }
+  & p { @apply my-4; }
+  & ul { @apply my-4 list-disc space-y-2 pl-5; }
+  & ol { @apply my-4 list-decimal space-y-2 pl-5; }
+  & a { @apply text-reflet underline underline-offset-2 hover:text-reflet-fonce; }
+  & strong { @apply font-semibold text-encre; }
+}

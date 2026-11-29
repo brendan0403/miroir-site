@@ -1,0 +1,30 @@
+---
+import Icone from './Icone.astro';
+
+interface Props {
+  href: string;
+  variante?: 'principal' | 'secondaire' | 'clair';
+  fleche?: boolean;
+  class?: string;
+}
+
+const { href, variante = 'principal', fleche = false, class: classe } = Astro.props;
+
+const styles = {
+  principal: 'bg-reflet text-blanc hover:bg-reflet-fonce',
+  secondaire: 'bg-blanc text-encre ring-1 ring-ligne hover:ring-encre/30',
+  clair: 'bg-blanc text-encre hover:bg-nuage',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center justify-center gap-2 rounded-bouton px-5 py-3 text-sm font-semibold transition-colors',
+    styles[variante],
+    classe,
+  ]}
+>
+  <slot />
+  {fleche && <Icone nom="fleche" taille={16} class="transition-transform group-hover:translate-x-0.5" />}
+</a>

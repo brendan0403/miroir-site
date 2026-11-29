@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Bouton from '@/components/ui/Bouton.astro';
+---
+
+<BaseLayout titre="Page introuvable" description="La page que vous cherchez n'existe pas ou a été déplacée. Retrouvez les expertises de Miroir depuis la page d'accueil." noindex>
+  <Section>
+    <p class="surtitre">Erreur 404</p>
+    <h1 class="mt-4 text-4xl font-extrabold">Cette page est introuvable</h1>
+    <p class="mt-4 text-lg text-ardoise">Elle a peut-être été déplacée. Vous pouvez repartir de l'accueil.</p>
+    <Bouton href="/" fleche class="mt-8">Retour à l'accueil</Bouton>
+  </Section>
+</BaseLayout>

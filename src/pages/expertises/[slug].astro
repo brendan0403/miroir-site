@@ -1,0 +1,20 @@
+---
+import PageExpertise from '@/layouts/PageExpertise.astro';
+import { expertisesPubliees } from '@/lib/contenu';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const toutes = await expertisesPubliees();
+  return toutes.map((expertise) => ({
+    params: { slug: expertise.id },
+    props: { expertise, autres: toutes.filter((e) => e.id !== expertise.id) },
+  }));
+}
+
+const { expertise, autres } = Astro.props;
+const { Content } = await render(expertise);
+---
+
+<PageExpertise expertise={expertise} autres={autres}>
+  <Content />
+</PageExpertise>

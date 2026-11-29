@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import Bouton from './ui/Bouton.astro';
+import Icone from './ui/Icone.astro';
+import { navigation } from '@/config/site';
+
+const chemin = Astro.url.pathname;
+const actif = (href: string) => !href.includes('#') && chemin.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-ligne/80 bg-blanc/90 backdrop-blur">
+  <div class="conteneur flex h-16 items-center justify-between">
+    <a href="/" aria-label="Miroir, retour à l'accueil"><Logo /></a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+      {navigation.map((lien) => (
+        <a
+          href={lien.href}
+          class:list={['text-sm font-medium transition-colors hover:text-encre', actif(lien.href) ? 'text-encre' : 'text-ardoise']}
+          aria-current={actif(lien.href) ? 'page' : undefined}
+        >
+          {lien.libelle}
+        </a>
+      ))}
+      <Bouton href="/contact" class="!py-2.5">Échangeons sur vos projets</Bouton>
+    </nav>
+
+    <details class="group md:hidden">
+      <summary class="flex cursor-pointer list-none items-center p-2 text-encre [&::-webkit-details-marker]:hidden" aria-label="Ouvrir le menu">
+        <Icone nom="menu" class="group-open:hidden" />
+        <Icone nom="fermer" class="hidden group-open:block" />
+      </summary>
+      <nav class="absolute inset-x-0 top-16 border-b border-ligne bg-blanc px-5 pb-6 pt-2 shadow-carte" aria-label="Navigation mobile">
+        {navigation.map((lien) => (
+          <a href={lien.href} class="block border-b border-ligne py-3 font-medium text-encre">{lien.libelle}</a>
+        ))}
+        <Bouton href="/contact" class="mt-5 w-full">Échangeons sur vos projets</Bouton>
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,117 @@
+---
+/**
+ * Gabarit unique des pages expertise. Ordre des blocs :
+ * Hero -> Problèmes -> Ce que nous faisons -> Bénéfices -> Démarche -> Réalisations -> FAQ -> CTA
+ * Le contenu vient du frontmatter du fichier Markdown ; le corps Markdown (facultatif)
+ * s'affiche après les bénéfices pour un développement plus libre.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Section from '@/components/ui/Section.astro';
+import EnTeteSection from '@/components/ui/EnTeteSection.astro';
+import CarteExpertise from '@/components/CarteExpertise.astro';
+import BlocCas from '@/components/BlocCas.astro';
+import Demarche from '@/components/Demarche.astro';
+import FAQ from '@/components/FAQ.astro';
+import CTA from '@/components/CTA.astro';
+import Icone from '@/components/ui/Icone.astro';
+import { getEntries, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  expertise: CollectionEntry<'expertises'>;
+  autres: CollectionEntry<'expertises'>[];
+}
+
+const { expertise, autres } = Astro.props;
+const d = expertise.data;
+const realisations = (await getEntries(d.realisations)).filter(
+  (r) => import.meta.env.DEV || !r.data.brouillon,
+);
+---
+
+<BaseLayout titre={d.titreSeo} description={d.description} noindex={d.brouillon}>
+  <Hero
+    surtitre={d.surtitre}
+    titre={d.titre}
+    texte={d.accroche}
+    cta={{ libelle: 'Échangeons sur votre projet', href: '/contact' }}
+    ctaSecondaire={{ libelle: 'Voir notre démarche', href: '#demarche' }}
+  />
+
+  <Section fond="nuage">
+    <EnTeteSection surtitre="Ce que nous entendons souvent" titre="Vous vous reconnaissez peut-être" />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {d.problemes.map((p) => (
+        <div class="rounded-carte border-l-2 border-cuivre bg-blanc p-7">
+          <h3 class="text-lg font-bold">{p.titre}</h3>
+          <p class="mt-3 leading-relaxed text-ardoise">{p.texte}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <EnTeteSection surtitre="Ce que nous mettons en place" titre="Des solutions concrètes, reliées à vos outils" />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {d.solutions.map((s) => <CarteExpertise titre={s.titre} texte={s.texte} icone={s.icone} />)}
+    </div>
+  </Section>
+
+  <Section fond="encre">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <EnTeteSection surtitre="Ce que vous y gagnez" titre="Un résultat mesurable, pas une démonstration technique" sombre />
+      <ul class="space-y-4">
+        {d.benefices.map((b) => (
+          <li class="flex gap-3 text-blanc/85">
+            <span class="mt-0.5 text-reflet"><Icone nom="check" /></span>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  {expertise.body?.trim() && (
+    <Section>
+      <div class="prose-miroir max-w-3xl">
+        <slot />
+      </div>
+    </Section>
+  )}
+
+  <Section fond="nuage" id="demarche">
+    <EnTeteSection surtitre="Notre démarche" titre="Du premier échange à la mise en production" intro="Vous avancez par étapes, et vous décidez à chaque étape de poursuivre ou non." />
+    <div class="mt-12"><Demarche /></div>
+  </Section>
+
+  {realisations.length > 0 && (
+    <Section>
+      <EnTeteSection surtitre="Réalisations" titre="Ils nous ont fait confiance" />
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {realisations.map((r) => (
+          <BlocCas titre={r.data.titre} client={r.data.client} resultat={r.data.resultat} secteur={r.data.secteur} href={`/realisations/${r.id}`} />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  {d.faq.length > 0 && (
+    <Section>
+      <div class="grid gap-12 lg:grid-cols-3">
+        <EnTeteSection surtitre="Questions fréquentes" titre="Vos questions" />
+        <div class="lg:col-span-2"><FAQ questions={d.faq} /></div>
+      </div>
+    </Section>
+  )}
+
+  <Section fond="nuage">
+    <EnTeteSection titre="Nos autres expertises" />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {autres.slice(0, 3).map((a) => (
+        <CarteExpertise titre={a.data.titreCourt} texte={a.data.accroche} icone={a.data.pilier} href={`/expertises/${a.id}`} />
+      ))}
+    </div>
+  </Section>
+
+  <CTA />
+</BaseLayout>

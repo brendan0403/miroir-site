@@ -1,0 +1,17 @@
+---
+/** En-tête sobre des pages secondaires (À propos, Contact, Réalisations...). */
+interface Props {
+  surtitre: string;
+  titre: string;
+  texte?: string;
+}
+const { surtitre, titre, texte } = Astro.props;
+---
+
+<section class="border-b border-ligne bg-nuage">
+  <div class="conteneur py-16 sm:py-20">
+    <p class="surtitre">{surtitre}</p>
+    <h1 class="mt-4 max-w-3xl text-4xl font-extrabold sm:text-5xl">{titre}</h1>
+    {texte && <p class="mt-5 max-w-2xl text-lg text-ardoise">{texte}</p>}
+  </div>
+</section>

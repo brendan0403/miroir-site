@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { site, piliers } from '@/config/site';
+import { expertisesPubliees } from '@/lib/contenu';
+
+const expertises = await expertisesPubliees();
+const annee = new Date().getFullYear();
+---
+
+<footer class="bg-encre text-blanc/70">
+  <div class="conteneur grid gap-12 py-16 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <Logo sombre />
+      <p class="mt-4 text-sm leading-relaxed">
+        L'informatique des PME depuis {site.anneeCreation}. IA, automatisation et logiciel sur mesure.
+      </p>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-blanc">Expertises</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {expertises.map((e) => (
+          <li><a href={`/expertises/${e.id}`} class="hover:text-blanc">{e.data.titreCourt}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-blanc">Miroir</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="/realisations" class="hover:text-blanc">Réalisations</a></li>
+        <li><a href="/a-propos" class="hover:text-blanc">À propos</a></li>
+        <li><a href="/contact" class="hover:text-blanc">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-blanc">Contact</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href={`mailto:${site.contact.email}`} class="hover:text-blanc">{site.contact.email}</a></li>
+        {site.contact.telephone && <li><a href={`tel:${site.contact.telephone.replace(/\s/g, '')}`} class="hover:text-blanc">{site.contact.telephone}</a></li>}
+        {site.contact.ville && <li>{site.contact.ville}</li>}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-blanc/10">
+    <div class="conteneur flex flex-col gap-2 py-6 text-xs sm:flex-row sm:justify-between">
+      <p>© {annee} {site.raisonSociale}. {piliers.map((p) => p.titre).join(' · ')}.</p>
+      <a href="/mentions-legales" class="hover:text-blanc">Mentions légales</a>
+    </div>
+  </div>
+</footer>

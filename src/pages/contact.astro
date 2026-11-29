@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnTetePage from '@/components/EnTetePage.astro';
+import Section from '@/components/ui/Section.astro';
+import Icone from '@/components/ui/Icone.astro';
+import Bouton from '@/components/ui/Bouton.astro';
+import { site } from '@/config/site';
+
+const champ = 'mt-2 block w-full rounded-bouton border border-ligne bg-blanc px-4 py-3 text-encre placeholder:text-brume focus:border-reflet focus:outline-none focus:ring-2 focus:ring-reflet-doux';
+const libelle = 'text-sm font-medium text-encre';
+---
+
+<BaseLayout
+  titre="Contact et diagnostic offert"
+  description="Parlez-nous de vos projets d'IA, d'automatisation ou de logiciel sur mesure. Premier diagnostic de 30 à 60 minutes offert, sans engagement."
+>
+  <EnTetePage
+    surtitre="Contact"
+    titre="Échangeons sur vos projets"
+    texte="Un premier diagnostic de 30 à 60 minutes, offert et sans engagement, avec la direction de votre entreprise."
+  />
+
+  <Section>
+    <div class="grid gap-16 lg:grid-cols-[1fr_22rem]">
+      <form
+        id="formulaire-contact"
+        class="grid gap-6 sm:grid-cols-2"
+        method="post"
+        action={site.contact.formulaireAction || undefined}
+        data-email={site.contact.email}
+      >
+        <label class="sm:col-span-1"><span class={libelle}>Nom et prénom</span>
+          <input name="nom" required autocomplete="name" class={champ} /></label>
+        <label class="sm:col-span-1"><span class={libelle}>Entreprise</span>
+          <input name="entreprise" required autocomplete="organization" class={champ} /></label>
+        <label class="sm:col-span-1"><span class={libelle}>E-mail professionnel</span>
+          <input name="email" type="email" required autocomplete="email" class={champ} /></label>
+        <label class="sm:col-span-1"><span class={libelle}>Téléphone <span class="text-brume">(facultatif)</span></span>
+          <input name="telephone" type="tel" autocomplete="tel" class={champ} /></label>
+        <label class="sm:col-span-2"><span class={libelle}>Votre projet ou votre besoin</span>
+          <textarea name="message" rows="6" required class={champ} placeholder="Par exemple : nous ressaisissons chaque jour les commandes reçues par e-mail dans notre ERP."></textarea></label>
+        <p class="text-xs text-brume sm:col-span-2">
+          Vos informations servent uniquement à vous recontacter au sujet de votre demande. Voir les <a href="/mentions-legales" class="underline">mentions légales</a>.
+        </p>
+        <div class="sm:col-span-2">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-bouton bg-reflet px-6 py-3 text-sm font-semibold text-blanc transition-colors hover:bg-reflet-fonce">
+            Envoyer ma demande <Icone nom="fleche" taille={16} />
+          </button>
+        </div>
+      </form>
+
+      <aside class="space-y-6">
+        <div class="rounded-carte bg-nuage p-7">
+          <h2 class="text-lg font-bold">Nous joindre directement</h2>
+          <ul class="mt-5 space-y-4 text-ardoise">
+            <li class="flex gap-3"><Icone nom="email" class="text-reflet" /><a href={`mailto:${site.contact.email}`} class="hover:text-encre">{site.contact.email}</a></li>
+            {site.contact.telephone && <li class="flex gap-3"><Icone nom="telephone" class="text-reflet" /><a href={`tel:${site.contact.telephone.replace(/\s/g, '')}`} class="hover:text-encre">{site.contact.telephone}</a></li>}
+            {site.contact.ville && <li class="flex gap-3"><Icone nom="lieu" class="text-reflet" />{site.contact.ville}</li>}
+          </ul>
+          {site.contact.rendezVous && (
+            <Bouton href={site.contact.rendezVous} class="mt-6 w-full"><Icone nom="agenda" taille={16} /> Réserver un créneau</Bouton>
+          )}
+        </div>
+        <p class="text-sm leading-relaxed text-ardoise">Nous répondons sous un jour ouvré.</p>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  // Sans service de formulaire configuré, on ouvre la messagerie du visiteur avec la demande pré-remplie.
+  const form = document.querySelector<HTMLFormElement>('#formulaire-contact');
+  if (form && !form.getAttribute('action')) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const sujet = `Demande de contact : ${d.get('entreprise')}`;
+      const corps = [
+        `Nom : ${d.get('nom')}`,
+        `Entreprise : ${d.get('entreprise')}`,
+        `E-mail : ${d.get('email')}`,
+        `Téléphone : ${d.get('telephone') || '-'}`,
+        '',
+        String(d.get('message')),
+      ].join('\n');
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    });
+  }
+</script>

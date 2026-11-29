@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnTetePage from '@/components/EnTetePage.astro';
+import Section from '@/components/ui/Section.astro';
+import EnTeteSection from '@/components/ui/EnTeteSection.astro';
+import CarteExpertise from '@/components/CarteExpertise.astro';
+import CTA from '@/components/CTA.astro';
+import { site, anneesExperience } from '@/config/site';
+
+const valeurs = [
+  { titre: 'Le résultat avant la technologie', texte: 'Nous partons de vos processus et de vos chiffres, puis nous choisissons la solution la plus simple qui produit le gain attendu.', icone: 'performance' as const },
+  { titre: 'Une relation dans la durée', texte: 'Nous maintenons et faisons évoluer ce que nous construisons. Beaucoup de nos clients nous font confiance depuis des années.', icone: 'relation' as const },
+  { titre: "Le respect de l'existant", texte: 'Vos logiciels, vos données et vos habitudes de travail sont un actif. Nous construisons à partir d’eux.', icone: 'couches' as const },
+];
+---
+
+<BaseLayout
+  titre="À propos de Miroir"
+  description={`${site.raisonSociale}, entreprise informatique au service des PME depuis ${site.anneeCreation}, élargit ses expertises à l'IA et à l'automatisation.`}
+>
+  <EnTetePage
+    surtitre="À propos"
+    titre={`${anneesExperience()} ans d'informatique au service des PME`}
+    texte="Une entreprise informatique historique qui élargit ses expertises avec une nouvelle génération d'ingénieurs."
+  />
+
+  <Section>
+    <div class="prose-miroir max-w-3xl">
+      <!-- À COMPLÉTER : l'histoire de Miroir Info, ses premiers clients, les logiciels marquants, la reprise. -->
+      <h2>Notre histoire</h2>
+      <p>
+        Depuis {site.anneeCreation}, {site.raisonSociale} conçoit, développe et maintient des logiciels de gestion pour des PME.
+        Des applications construites au plus près du métier de nos clients, et suivies pendant des années.
+      </p>
+      <h2>Une nouvelle génération</h2>
+      <p>
+        Aujourd'hui, Miroir élargit ses expertises à l'intelligence artificielle et à l'automatisation, en gardant ce qui a
+        toujours fait sa force : comprendre le fonctionnement réel d'une entreprise avant de proposer une solution.
+      </p>
+    </div>
+  </Section>
+
+  <Section fond="nuage">
+    <EnTeteSection surtitre="Nos engagements" titre="Ce qui guide notre travail" />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {valeurs.map((v) => <CarteExpertise titre={v.titre} texte={v.texte} icone={v.icone} />)}
+    </div>
+  </Section>
+
+  <CTA />
+</BaseLayout>
