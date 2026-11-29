@@ -1,0 +1,173 @@
+---
+/**
+ * Illustrations fonctionnelles des réalisations : des schémas de flux,
+ * dans le style de IllustrationProjet.astro (jetons du design system uniquement).
+ */
+export type IllustrationRealisation = 'clubs' | 'qualite' | 'erp' | 'gpao' | 'agent' | 'crm' | 'contrats';
+
+interface Props {
+  illustration: IllustrationRealisation;
+  /** Version large pour les pages de détail. */
+  grand?: boolean;
+  class?: string;
+}
+
+const { illustration: i, grand = false, class: classe } = Astro.props;
+---
+
+<div class:list={['bg-nuage', classe]} aria-hidden="true">
+  <svg viewBox="0 0 280 132" class:list={['mx-auto block h-auto w-full', grand ? 'max-w-2xl' : 'max-w-sm']} fill="none" focusable="false">
+    {i === 'clubs' && (
+      <>
+        <rect class="papier" x="16" y="22" width="76" height="80" rx="8" />
+        <path class="detail" d="M16 40h76" />
+        <path class="detail" d="M28 52h10m8 0h10m8 0h10M28 64h10m8 0h10m8 0h10M28 76h10m8 0h10m8 0h10" />
+        <rect class="accent" x="44" y="59" width="14" height="10" rx="2" />
+        <text x="54" y="35">Réservations</text>
+        <rect class="papier" x="102" y="22" width="76" height="80" rx="8" />
+        <path class="flux" d="M114 48h16v12h14m-30 12h16V60m14 0h12" />
+        <path class="detail" d="M114 48h16m-16 24h16" />
+        <rect class="accent" x="154" y="54" width="14" height="12" rx="3" />
+        <path class="detail" d="M102 40h76" />
+        <text x="140" y="35">Tournois</text>
+        <rect class="papier" x="188" y="22" width="76" height="80" rx="8" />
+        <path class="detail" d="M188 40h76" />
+        <text x="226" y="35">Classements</text>
+        <rect class="accent" x="198" y="48" width="56" height="12" rx="3" />
+        <path class="detail" d="M198 72h44m-44 14h34" />
+        <path class="flux" d="M204 54h.1" />
+        <text x="140" y="122">Web, iOS et Android</text>
+      </>
+    )}
+    {i === 'qualite' && (
+      <>
+        <rect class="ecran" x="18" y="20" width="144" height="92" rx="8" />
+        <rect class="accent" x="25" y="27" width="130" height="78" rx="4" />
+        <path class="detail" d="M37 90h106" />
+        <rect class="papier" x="47" y="51" width="29" height="25" rx="4" />
+        <rect class="papier" x="104" y="56" width="29" height="25" rx="4" />
+        <path class="detail" d="m117 57-4 8 8 3-4 6" />
+        <rect class="flux" x="42" y="46" width="39" height="35" rx="3" />
+        <rect class="anomalie" x="99" y="51" width="39" height="35" rx="3" />
+        <rect class="papier" x="174" y="34" width="91" height="26" rx="6" />
+        <rect class="papier" x="174" y="72" width="91" height="26" rx="6" />
+        <path class="flux" d="m183 47 3 3 5-6" />
+        <path class="anomalie" d="M187 80v5m0 4h.1" />
+        <text x="225" y="51">Conforme</text>
+        <text x="225" y="89">Anomalie</text>
+      </>
+    )}
+    {i === 'erp' && (
+      <>
+        <path class="flux" d="M86 33h12q8 0 8 8v8m-20 50h12q8 0 8-8v-8m88-50h-12q-8 0-8 8v8m20 50h-12q-8 0-8-8v-8" />
+        <rect class="papier" x="10" y="20" width="76" height="26" rx="6" />
+        <rect class="papier" x="10" y="86" width="76" height="26" rx="6" />
+        <rect class="papier" x="194" y="20" width="76" height="26" rx="6" />
+        <rect class="papier" x="194" y="86" width="76" height="26" rx="6" />
+        <text x="48" y="37">Achats</text>
+        <text x="48" y="103">Stocks</text>
+        <text x="232" y="37">Commandes</text>
+        <text x="232" y="103">Facturation</text>
+        <rect class="accent" x="100" y="49" width="80" height="34" rx="8" />
+        <text x="140" y="70">ERP sur mesure</text>
+      </>
+    )}
+    {i === 'gpao' && (
+      <>
+        <path class="flux" d="M86 66h16m-5-5 5 5-5 5m76-5h16m-5-5 5 5-5 5" />
+        <rect class="papier" x="16" y="30" width="68" height="72" rx="7" />
+        <path class="detail" d="M28 46h44m-44 12h32m-32 12h38m-38 12h26" />
+        <text x="50" y="116">Ordre de</text>
+        <text x="50" y="128">fabrication</text>
+        <rect class="papier" x="106" y="30" width="68" height="72" rx="7" />
+        <rect class="accent" x="116" y="42" width="48" height="8" rx="3" />
+        <rect class="accent" x="116" y="60" width="34" height="8" rx="3" />
+        <rect class="accent" x="116" y="78" width="20" height="8" rx="3" />
+        <text x="140" y="120">Atelier</text>
+        <rect class="papier" x="196" y="30" width="68" height="72" rx="7" />
+        <rect class="accent" x="212" y="46" width="36" height="36" rx="5" />
+        <path class="flux" d="m220 64 6 6 12-12" />
+        <text x="230" y="120">Produit fini</text>
+      </>
+    )}
+    {i === 'agent' && (
+      <>
+        <path class="flux" d="M86 66h22m64-8h10q8 0 8-8v-10q0-8 8-8h4m-30 34h10q8 0 8 8v10q0 8 8 8h4" />
+        <rect class="papier" x="16" y="34" width="70" height="64" rx="8" />
+        <rect class="accent" x="24" y="44" width="44" height="14" rx="6" />
+        <rect class="detail" x="36" y="66" width="42" height="14" rx="6" />
+        <text x="51" y="114">WhatsApp</text>
+        <rect class="accent" x="108" y="46" width="64" height="40" rx="9" />
+        <rect class="flux" x="128" y="55" width="24" height="17" rx="4" />
+        <path class="flux" d="M135 62h.1m9.9 0h.1M140 55v-4" />
+        <text x="140" y="82">Agent IA</text>
+        <rect class="papier" x="204" y="20" width="62" height="26" rx="6" />
+        <rect class="papier" x="204" y="86" width="62" height="26" rx="6" />
+        <text x="235" y="37">CRM</text>
+        <text x="235" y="103">Suivi colis</text>
+      </>
+    )}
+    {i === 'crm' && (
+      <>
+        <rect class="papier" x="16" y="26" width="88" height="80" rx="8" />
+        <path class="detail" d="M16 44h88" />
+        <text x="60" y="38">Boutique</text>
+        <rect class="accent" x="26" y="54" width="30" height="22" rx="3" />
+        <rect class="accent" x="64" y="54" width="30" height="22" rx="3" />
+        <path class="detail" d="M26 86h30m8 0h30" />
+        <path class="flux" d="M114 56h52m-5-5 5 5-5 5m-47 15h52m-47-5-5 5 5 5" />
+        <rect class="papier" x="176" y="26" width="88" height="80" rx="8" />
+        <path class="detail" d="M176 44h88" />
+        <text x="220" y="38">CRM</text>
+        <rect class="accent" x="186" y="54" width="14" height="14" rx="7" />
+        <path class="detail" d="M208 58h44m-44 6h30m-52 16h66m-66 10h48" />
+        <text x="140" y="122">Synchronisation automatique</text>
+      </>
+    )}
+    {i === 'contrats' && (
+      <>
+        <path class="flux" d="M92 66h22m-5-5 5 5-5 5" />
+        <rect class="papier" x="16" y="24" width="72" height="84" rx="6" />
+        <rect class="accent" x="26" y="36" width="52" height="22" rx="4" />
+        <path class="detail" d="M34 52l4-8h28l4 8m-36 0h36" />
+        <path class="detail" d="M26 70h52m-52 10h40m-40 10h46" />
+        <text x="52" y="122">Dossier véhicule</text>
+        <rect class="papier" x="124" y="24" width="140" height="84" rx="8" />
+        <path class="flux" d="m136 42 3 3 5-6m-8 25 3 3 5-6" />
+        <path class="anomalie" d="M140 86h.1" />
+        <rect class="anomalie" x="135" y="81" width="10" height="10" rx="5" />
+        <text class="gauche" x="154" y="46">Contrat signé</text>
+        <text class="gauche" x="154" y="69">Documents reçus</text>
+        <text class="gauche" x="154" y="92">Validation</text>
+        <path class="detail" d="M124 56h140m-140 23h140" />
+      </>
+    )}
+  </svg>
+</div>
+
+<style>
+  svg {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .papier {
+    fill: var(--color-blanc);
+    stroke: var(--color-ligne);
+  }
+
+  .accent { fill: var(--color-reflet-doux); }
+  .ecran { fill: var(--color-encre); }
+  .detail { stroke: var(--color-ardoise); }
+  .flux { stroke: var(--color-reflet); }
+  .anomalie { stroke: var(--color-cuivre); }
+
+  text {
+    fill: var(--color-encre);
+    font: 600 11px var(--font-sans);
+    text-anchor: middle;
+  }
+
+  text.gauche { text-anchor: start; }
+</style>

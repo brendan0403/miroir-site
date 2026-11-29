@@ -28,4 +28,5 @@ benefices:
   - "Moins de ressaisies et moins d'erreurs."
   - "Des processus qui ne dépendent plus d'une seule personne."
   - "Des données fiables pour piloter l'activité."
+realisations: [integration-crm-boutique-en-ligne, agent-ia-service-client]
 ---

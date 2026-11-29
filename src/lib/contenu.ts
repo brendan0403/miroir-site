@@ -10,5 +10,18 @@ export const expertisesPubliees = async () =>
 
 export const realisationsPubliees = async () =>
   (await getCollection('realisations', ({ data }) => visible(data.brouillon))).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+    (a, b) => a.data.ordre - b.data.ordre,
   );
+
+/** Libellés affichés des trois expertises (catégories des réalisations). */
+export const libellesPiliers = {
+  ia: 'Intelligence artificielle',
+  automatisation: 'Automatisation',
+  logiciel: 'Logiciel sur mesure',
+} as const;
+
+/** Distingue les réalisations historiques de Miroir Info des projets de l'équipe dirigeante. */
+export const libellesOrigine = {
+  'miroir-info': 'Réalisation historique de Miroir Info',
+  direction: 'Projet issu de l’expérience de l’équipe dirigeante de Miroir',
+} as const;

@@ -28,4 +28,5 @@ benefices:
   - "Un outil adapté à vos processus, pas l'inverse."
   - "Un coût maîtrisé dans la durée, sans licences par utilisateur."
   - "Un code dont vous êtes propriétaire, maintenu par une équipe qui le connaît."
+realisations: [plateforme-gestion-clubs-sportifs, erp-sur-mesure-distribution, gpao-sur-mesure-industrie]
 ---

@@ -70,4 +70,4 @@ Icônes : uniquement via `ui/Icone.astro` (Lucide). Pour une nouvelle icône, l'
 
 ## À compléter avant la mise en ligne
 
-Rechercher `À COMPLÉTER` dans le code : année de création, coordonnées, mentions légales (SIRET, hébergeur, directeur de publication), histoire de Miroir Info, service de formulaire de contact, logo définitif.
+Rechercher `À COMPLÉTER` dans le code : ville, lien LinkedIn, histoire de Miroir Info, logo définitif, chiffres et fonctionnalités des réalisations à valider. Hébergement : Netlify (`netlify.toml`) ; formulaire de contact : fonction Netlify + Resend (voir README).

@@ -1,0 +1,139 @@
+---
+/**
+ * Gabarit commun des pages réalisation (/realisations/<nom-du-fichier>).
+ * Hero → chiffres vérifiés → contexte et défi → solution illustrée → fonctionnalités
+ * → résultats → CTA → réalisations associées.
+ * Les chiffres non vérifiés et les fonctionnalités à confirmer ne s'affichent qu'avec npm run dev.
+ */
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import EnTeteSection from '@/components/ui/EnTeteSection.astro';
+import Icone from '@/components/ui/Icone.astro';
+import IllustrationRealisation from '@/components/IllustrationRealisation.astro';
+import CarteRealisation from '@/components/CarteRealisation.astro';
+import CTA from '@/components/CTA.astro';
+import { libellesPiliers } from '@/lib/contenu';
+
+interface Props {
+  realisation: CollectionEntry<'realisations'>;
+  associees: CollectionEntry<'realisations'>[];
+}
+
+const { realisation, associees } = Astro.props;
+const d = realisation.data;
+const dev = import.meta.env.DEV;
+const chiffres = d.chiffres.filter((c) => c.verifie || dev);
+const afficherFonctionnalites = !d.fonctionnalitesAConfirmer || dev;
+---
+
+<BaseLayout titre={d.titreSeo} description={d.description} noindex={d.brouillon}>
+  <section class="border-b border-ligne bg-nuage">
+    <div class="conteneur py-16 sm:py-20">
+      <div>
+        <p class="surtitre">{libellesPiliers[d.pilier]} · {d.secteur}</p>
+        <h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">{d.titre}</h1>
+        <p class="mt-5 max-w-2xl text-lg text-ardoise">{d.accroche}</p>
+      </div>
+    </div>
+  </section>
+
+  {chiffres.length > 0 && (
+    <section class="border-b border-ligne bg-blanc">
+      <div class="conteneur grid gap-8 py-12 sm:grid-cols-3">
+        {chiffres.map((c) => (
+          <div>
+            <p class="font-display text-4xl font-extrabold text-reflet">
+              {c.valeur}
+            </p>
+            <p class="mt-1 text-ardoise">{c.libelle}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="surtitre">Le contexte</p>
+        {d.contexte.map((p) => <p class="mt-4 leading-relaxed text-ardoise">{p}</p>)}
+      </div>
+      <div>
+        <p class="surtitre">Le défi</p>
+        {d.defi.map((p) => <p class="mt-4 leading-relaxed text-ardoise">{p}</p>)}
+      </div>
+    </div>
+  </Section>
+
+  <Section fond="nuage">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div>
+        <EnTeteSection surtitre="La solution" titre="Ce qui a été mis en place" />
+        {d.solution.map((p) => <p class="mt-4 leading-relaxed text-ardoise">{p}</p>)}
+      </div>
+      <IllustrationRealisation illustration={d.illustration} grand class="rounded-carte border border-ligne bg-blanc! p-6" />
+    </div>
+  </Section>
+
+  {afficherFonctionnalites && (
+    <Section>
+      <div class:list={['grid gap-12', d.approche.length > 0 && 'lg:grid-cols-2 lg:gap-16']}>
+        <div>
+          <h2 class="text-3xl font-bold sm:text-4xl">
+            {d.fonctionnalitesAConfirmer ? 'Périmètre fonctionnel' : 'Fonctionnalités principales'}
+          </h2>
+          <ul class:list={['mt-8 grid gap-4', d.approche.length === 0 && 'sm:grid-cols-2']}>
+            {d.fonctionnalites.map((f) => (
+              <li class="flex gap-3 text-ardoise">
+                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-reflet-doux text-reflet"><Icone nom="check" taille={14} /></span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {d.approche.length > 0 && (
+          <div class="rounded-carte border border-ligne p-7 sm:p-8">
+            <h2 class="text-xl font-bold">Approche</h2>
+            <ol class="mt-6 space-y-4">
+              {d.approche.map((a, n) => (
+                <li class="flex gap-3 text-ardoise">
+                  <span class="font-display font-bold text-reflet">{String(n + 1).padStart(2, '0')}</span>
+                  {a}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    </Section>
+  )}
+
+  <Section fond="encre">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <EnTeteSection surtitre="Les résultats" titre="La valeur créée" sombre />
+        <p class="mt-6 text-lg leading-relaxed text-blanc/70">{d.conclusion}</p>
+      </div>
+      <ul class="grid gap-4 self-center">
+        {d.benefices.map((b) => (
+          <li class="flex gap-3 text-blanc/90">
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-reflet text-blanc"><Icone nom="check" taille={14} /></span>
+            {b}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <CTA titre="Et dans votre entreprise ?" texte="Identifions ensemble les opportunités de création de valeur pour vos métiers." />
+
+  {associees.length > 0 && (
+    <Section fond="nuage">
+      <EnTeteSection surtitre="Réalisations associées" titre="D'autres projets" />
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {associees.map((r) => <CarteRealisation realisation={r} />)}
+      </div>
+    </Section>
+  )}
+</BaseLayout>

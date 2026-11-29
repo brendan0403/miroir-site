@@ -1,0 +1,59 @@
+---
+/**
+ * BROUILLON, non publié : section « Cas d'usage » (six cas illustrés),
+ * retirée de l'accueil le 29/11/2026. Aucune page ne l'importe.
+ * Pour la réutiliser : import CasUsage from '@/components/brouillons/CasUsage.astro';
+ * puis <CasUsage /> dans la page voulue.
+ */
+import Section from '@/components/ui/Section.astro';
+import EnTeteSection from '@/components/ui/EnTeteSection.astro';
+import IllustrationProjet, { type Projet } from '@/components/IllustrationProjet.astro';
+
+const casUsage = [
+  {
+    illustration: 'commandes',
+    titre: 'Automatisez vos commandes',
+    description: "De l'e-mail à votre ERP, sans ressaisie systématique.",
+  },
+  {
+    illustration: 'agents',
+    titre: 'Déléguez vos tâches à des agents IA',
+    description: 'Des agents qui agissent directement dans vos outils.',
+  },
+  {
+    illustration: 'documents',
+    titre: 'Accédez à vos connaissances',
+    description: 'Interrogez vos documents et données métier.',
+  },
+  {
+    illustration: 'qualite',
+    titre: 'Fiabilisez vos contrôles qualité',
+    description: 'Détectez automatiquement les anomalies sur vos photos.',
+  },
+  {
+    illustration: 'integration',
+    titre: 'Connectez vos logiciels',
+    description: 'Synchronisez vos données et éliminez les doubles saisies.',
+  },
+  {
+    illustration: 'modernisation',
+    titre: 'Modernisez vos outils métier',
+    description: 'Des applications sur mesure, adaptées à vos besoins.',
+  },
+] satisfies { illustration: Projet; titre: string; description: string }[];
+---
+
+<Section class="py-14! sm:py-16!">
+  <EnTeteSection surtitre="CAS D'USAGE" titre="Des solutions concrètes pour vos métiers" />
+  <div class="mt-8 grid grid-cols-1 gap-5 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
+    {casUsage.map((c) => (
+      <article class="overflow-hidden rounded-carte border border-ligne bg-blanc shadow-carte">
+        <IllustrationProjet projet={c.illustration} />
+        <div class="px-5 py-5 sm:px-6">
+          <h3 class="text-lg font-bold leading-snug">{c.titre}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ardoise">{c.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>

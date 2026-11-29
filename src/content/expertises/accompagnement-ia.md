@@ -28,4 +28,5 @@ benefices:
   - "Une vision claire de ce que l'IA peut changer dans votre entreprise, et de ce qu'elle ne changera pas."
   - "Des projets choisis pour leur retour sur investissement."
   - "Un interlocuteur unique de l'audit jusqu'à la maintenance."
+realisations: [controle-qualite-photo-ia, agent-ia-service-client]
 ---

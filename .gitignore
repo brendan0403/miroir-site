@@ -7,3 +7,6 @@ dist/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+.dev.vars
+.netlify/
+.wrangler/

@@ -29,20 +29,29 @@ Les règles de rédaction, le design system et l'organisation du contenu sont d�
 | `/realisations` | `src/pages/realisations/` + `src/content/realisations/` |
 | `/a-propos`, `/contact`, `/mentions-legales` | `src/pages/` |
 
-## Mise en ligne
+## Mise en ligne (Netlify)
 
-Le site se déploie sur n'importe quel hébergeur statique, gratuitement pour ce volume. Réglages identiques partout :
+Le site est déployé sur **Netlify**. Les réglages sont dans `netlify.toml` (build `npm run build`, dossier publié `dist`, fonctions dans `netlify/functions`). Version de Node : celle de `.nvmrc`.
 
-- Commande de build : `npm run build`
-- Dossier publié : `dist`
-- Version de Node : 22
-
-**Cloudflare Pages** (recommandé : gratuit, rapide en France, DNS intégré) : Workers & Pages → Create → Pages → connecter le dépôt GitHub, framework « Astro ».
-**Netlify** : Add new site → Import from Git. Netlify Forms peut ensuite recevoir le formulaire de contact.
-**Vercel** : Add New → Project → importer le dépôt, Astro est détecté automatiquement.
-
-Ensuite, ajouter le domaine `miroir.fr` (et `www.miroir.fr` en redirection) dans l'hébergeur, puis modifier les enregistrements DNS chez le registraire actuel du domaine comme indiqué par l'hébergeur. Pensez à vérifier avant que le domaine ne sert pas déjà des e-mails (enregistrements MX à conserver).
+1. Netlify : Add new project → Import an existing project → connecter le dépôt GitHub `miroir-site`. Netlify lit `netlify.toml`, rien d'autre à régler.
+2. Site configuration → Environment variables : ajouter les trois variables du formulaire (voir ci-dessous), `RESEND_API_KEY` en tant que secret.
+3. Domain management : ajouter `miroir.fr` (et `www.miroir.fr` en redirection), puis modifier les enregistrements DNS chez le registraire actuel comme indiqué par Netlify. Vérifiez avant que le domaine ne sert pas déjà des e-mails (enregistrements MX à conserver).
 
 ## Formulaire de contact
 
-Sans configuration, le formulaire ouvre la messagerie du visiteur avec la demande pré-remplie. Pour recevoir les demandes directement, créer un formulaire chez Formspree, Web3Forms ou Netlify Forms et renseigner son adresse dans `contact.formulaireAction` (`src/config/site.ts`).
+Le formulaire envoie chaque demande à la fonction `netlify/functions/contact.mts` (adresse `/api/contact`), qui la transmet par e-mail via [Resend](https://resend.com). Trois variables d'environnement, jamais écrites dans le code :
+
+| Variable | Rôle |
+|---|---|
+| `RESEND_API_KEY` | clé API Resend (secret) |
+| `CONTACT_DESTINATAIRES` | adresses qui reçoivent les demandes, séparées par des virgules |
+| `CONTACT_EXPEDITEUR` | adresse d'envoi, sur un domaine vérifié dans Resend |
+
+**En local** : `npm run dev` n'exécute pas la fonction. Le formulaire ouvre alors la messagerie du visiteur avec la demande pré-remplie. Pour tester un vrai envoi :
+
+```bash
+cp .env.example .env   # puis renseigner la clé et les adresses
+npx netlify-cli dev    # sert le site et la fonction, généralement sur http://localhost:8888
+```
+
+Le fichier `.env` est exclu de git.

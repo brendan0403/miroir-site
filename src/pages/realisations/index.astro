@@ -2,33 +2,51 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import EnTetePage from '@/components/EnTetePage.astro';
 import Section from '@/components/ui/Section.astro';
-import BlocCas from '@/components/BlocCas.astro';
+import CarteRealisation from '@/components/CarteRealisation.astro';
 import CTA from '@/components/CTA.astro';
-import { realisationsPubliees } from '@/lib/contenu';
+import { realisationsPubliees, libellesPiliers } from '@/lib/contenu';
 
 const realisations = await realisationsPubliees();
+const filtres = [
+  { valeur: 'toutes', libelle: 'Toutes les réalisations' },
+  ...(['ia', 'automatisation', 'logiciel'] as const)
+    .filter((p) => realisations.some((r) => r.data.pilier === p))
+    .map((p) => ({ valeur: p, libelle: libellesPiliers[p] })),
+];
 ---
 
 <BaseLayout
-  titre="Réalisations et cas clients"
-  description="Projets d'intelligence artificielle, d'automatisation et de logiciel sur mesure réalisés par Miroir pour des PME industrielles et de distribution."
+  titre="Réalisations : IA, automatisation et logiciel sur mesure"
+  description="Contrôle qualité par IA, agent connecté au service client, ERP et GPAO sur mesure : découvrez des projets concrets menés pour des entreprises de tous secteurs."
 >
   <EnTetePage
     surtitre="Réalisations"
-    titre="Des résultats concrets pour des PME"
-    texte="Quelques projets menés avec nos clients, présentés avec leur accord."
+    titre="Des projets concrets, au service des métiers"
+    texte="Intelligence artificielle, automatisation et logiciel sur mesure : quelques projets menés pour des entreprises de secteurs variés, présentés de façon anonyme."
   />
 
   <Section>
     {realisations.length > 0 ? (
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {realisations.map((r) => (
-          <BlocCas titre={r.data.titre} client={r.data.client} resultat={r.data.resultat} secteur={r.data.secteur} href={`/realisations/${r.id}`} />
-        ))}
-      </div>
+      <>
+        <div id="filtres" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les réalisations par expertise" hidden>
+          {filtres.map((f, n) => (
+            <button
+              type="button"
+              data-filtre={f.valeur}
+              aria-pressed={n === 0 ? 'true' : 'false'}
+              class="rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-ligne transition-colors hover:ring-encre/30 aria-pressed:bg-encre aria-pressed:text-blanc aria-pressed:ring-encre"
+            >
+              {f.libelle}
+            </button>
+          ))}
+        </div>
+        <div id="grille-realisations" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {realisations.map((r) => <CarteRealisation realisation={r} />)}
+        </div>
+      </>
     ) : (
       <p class="max-w-2xl text-lg text-ardoise">
-        Nos premiers cas clients détaillés seront publiés prochainement. En attendant, nous vous présentons volontiers
+        Nos réalisations détaillées seront publiées prochainement. En attendant, nous vous présentons volontiers
         des exemples de projets lors d'un premier échange.
       </p>
     )}
@@ -36,3 +54,22 @@ const realisations = await realisationsPubliees();
 
   <CTA />
 </BaseLayout>
+
+<script>
+  // Filtres par expertise. Sans JavaScript, les boutons restent masqués et toutes les cartes sont visibles.
+  const zone = document.querySelector<HTMLElement>('#filtres');
+  const cartes = document.querySelectorAll<HTMLElement>('#grille-realisations .carte-realisation');
+  if (zone) {
+    zone.hidden = false;
+    const boutons = zone.querySelectorAll<HTMLButtonElement>('button[data-filtre]');
+    boutons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const filtre = b.dataset.filtre;
+        boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        cartes.forEach((c) => {
+          c.hidden = filtre !== 'toutes' && c.dataset.pilier !== filtre;
+        });
+      }),
+    );
+  }
+</script>
