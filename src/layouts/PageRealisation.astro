@@ -13,7 +13,7 @@ import Icone from '@/components/ui/Icone.astro';
 import IllustrationRealisation from '@/components/IllustrationRealisation.astro';
 import CarteRealisation from '@/components/CarteRealisation.astro';
 import CTA from '@/components/CTA.astro';
-import { libellesPiliers, libellesOrigine } from '@/lib/contenu';
+import { libellesPiliers } from '@/lib/contenu';
 
 interface Props {
   realisation: CollectionEntry<'realisations'>;
@@ -35,7 +35,6 @@ const aValider = 'ml-2 inline-block rounded-full px-2 py-0.5 align-middle text-[
         <p class="surtitre">{libellesPiliers[d.pilier]} · {d.secteur}</p>
         <h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">{d.titre}</h1>
         <p class="mt-5 max-w-2xl text-lg text-ardoise">{d.accroche}</p>
-        <p class="mt-6 text-sm text-brume">{libellesOrigine[d.origine]}. Client présenté de façon anonyme.</p>
       </div>
     </div>
   </section>
