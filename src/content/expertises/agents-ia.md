@@ -48,7 +48,7 @@ faq:
     reponse: "Nous choisissons avec vous l'hébergement et les modèles selon la sensibilité des données : fournisseurs européens, contrats sans réutilisation des données, ou modèles hébergés sur votre infrastructure lorsque c'est nécessaire."
   - question: Combien de temps faut-il pour mettre en place un premier agent ?
     reponse: "Un premier agent sur un flux bien identifié, comme les commandes reçues par e-mail, est généralement opérationnel en quelques semaines après l'audit."
-realisations: []
+realisations: [agent-ia-service-client, controle-qualite-photo-ia]
 ---
 
 ## Comment nous choisissons le bon premier agent

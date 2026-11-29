@@ -39,19 +39,42 @@ const expertises = defineCollection({
 });
 
 /**
- * Réalisations et cas clients. Un cas en brouillon n'apparaît qu'en développement.
- * Ne publiez un cas qu'avec l'accord écrit du client, ou anonymisé.
+ * Réalisations : une page par fichier Markdown dans src/content/realisations,
+ * rendue par src/layouts/PageRealisation.astro. Les fichiers commençant par « _ » sont ignorés
+ * (voir _modele.md).
+ *
+ * Confidentialité et exactitude :
+ * - clients toujours anonymes (activité, jamais de nom ni de logo) ;
+ * - un chiffre ne s'affiche en production que si `verifie: true` ;
+ * - des fonctionnalités `fonctionnalitesAConfirmer: true` ne s'affichent qu'en développement ;
+ * - `origine` distingue les réalisations historiques de Miroir Info des projets
+ *   issus de l'expérience de l'équipe dirigeante.
  */
 const realisations = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/realisations' }),
+  loader: glob({ pattern: '**/[!_]*.md', base: './src/content/realisations' }),
   schema: z.object({
-    titre: z.string(),
-    description: z.string().max(165),
-    client: z.string(), // nom ou description anonymisée : « Grossiste en matériel électrique, 80 salariés »
-    secteur: z.string(),
+    ordre: z.number(), // ordre d'affichage : les réalisations IA en premier
     pilier: z.enum(['ia', 'automatisation', 'logiciel']),
-    resultat: z.string(), // le chiffre clé, ex. « 12 h gagnées par semaine »
-    date: z.coerce.date(),
+    secteur: z.string(),
+    origine: z.enum(['miroir-info', 'direction']),
+    illustration: z.enum(['clubs', 'qualite', 'erp', 'gpao', 'agent', 'crm', 'contrats']),
+    titreCarte: z.string(), // titre court de la carte sur /realisations
+    resume: z.string().max(140), // texte court de la carte
+    titreSeo: z.string().max(65),
+    description: z.string().min(110).max(165),
+    titre: z.string(), // H1
+    accroche: z.string(),
+    chiffres: z
+      .array(z.object({ valeur: z.string(), libelle: z.string(), verifie: z.boolean().default(false) }))
+      .default([]),
+    contexte: z.array(z.string()).min(1),
+    defi: z.array(z.string()).min(1),
+    solution: z.array(z.string()).min(1),
+    fonctionnalites: z.array(z.string()).min(3),
+    fonctionnalitesAConfirmer: z.boolean().default(false),
+    approche: z.array(z.string()).default([]),
+    benefices: z.array(z.string()).min(3),
+    conclusion: z.string(),
     brouillon: z.boolean().default(false),
   }),
 });
