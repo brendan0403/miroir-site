@@ -8,6 +8,7 @@ import { site } from '@/config/site';
 
 const champ = 'mt-2 block w-full rounded-bouton border border-ligne bg-blanc px-4 py-3 text-encre placeholder:text-brume focus:border-reflet focus:outline-none focus:ring-2 focus:ring-reflet-doux';
 const libelle = 'text-sm font-medium text-encre';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
 <BaseLayout
@@ -24,10 +25,11 @@ const libelle = 'text-sm font-medium text-encre';
     <div class="grid gap-16 lg:grid-cols-[1fr_22rem]">
       <form
         id="formulaire-contact"
-        class="grid gap-6 sm:grid-cols-2"
+        class="relative grid gap-6 sm:grid-cols-2"
         method="post"
         action={site.contact.formulaireAction || undefined}
         data-email={site.contact.email}
+        data-turnstile={turnstileSiteKey ? '1' : undefined}
       >
         <label class="sm:col-span-1"><span class={libelle}>Nom et prénom</span>
           <input name="nom" required autocomplete="name" class={champ} /></label>
@@ -39,11 +41,20 @@ const libelle = 'text-sm font-medium text-encre';
           <input name="telephone" type="tel" required autocomplete="tel" class={champ} /></label>
         <label class="sm:col-span-2"><span class={libelle}>Votre projet ou votre besoin <span class="text-brume">(facultatif)</span></span>
           <textarea name="message" rows="6" class={champ} placeholder="Présentez-nous votre activité, vos enjeux ou les projets que vous souhaitez explorer."></textarea></label>
-        <!-- Piège à robots : invisible pour les visiteurs -->
-        <label class="hidden" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+        <!-- Piège à robots : hors écran, sans display:none, pour que les robots le remplissent -->
+        <div class="absolute left-[-9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label>Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <input type="hidden" name="charge_le" value="" />
+        <input type="hidden" name="envoye_le" value="" />
         <p class="text-xs text-brume sm:col-span-2">
           Vos informations servent uniquement à vous recontacter au sujet de votre demande. Voir les <a href="/mentions-legales" class="underline">mentions légales</a>.
         </p>
+        {turnstileSiteKey && (
+          <div class="sm:col-span-2">
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="fr" data-theme="light"></div>
+          </div>
+        )}
         <div class="sm:col-span-2">
           <button type="submit" class="inline-flex items-center gap-2 rounded-bouton bg-reflet px-6 py-3 text-sm font-semibold text-blanc transition-colors hover:bg-reflet-fonce">
             Envoyer ma demande <Icone nom="fleche" taille={16} />
@@ -70,11 +81,21 @@ const libelle = 'text-sm font-medium text-encre';
   </Section>
 </BaseLayout>
 
+{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
 <script>
   // Envoi du formulaire : vers la fonction /api/contact (e-mail via Resend) si elle est configurée.
   // Si elle est absente ou injoignable (par exemple avec npm run dev), on ouvre la messagerie du visiteur.
   const form = document.querySelector<HTMLFormElement>('#formulaire-contact');
   const statut = document.querySelector<HTMLParagraphElement>('#formulaire-statut');
+
+  const chargeLe = form?.querySelector<HTMLInputElement>('input[name="charge_le"]');
+  if (chargeLe) chargeLe.value = String(Date.now());
+
+  const reinitialiserTurnstile = () => {
+    const widget = (window as Window & { turnstile?: { reset: () => void } }).turnstile;
+    widget?.reset();
+  };
 
   const ouvrirMessagerie = (d: FormData) => {
     const sujet = `Demande de contact : ${d.get('entreprise')}`;
@@ -99,20 +120,35 @@ const libelle = 'text-sm font-medium text-encre';
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const envoyeLe = form.querySelector<HTMLInputElement>('input[name="envoye_le"]');
+    if (envoyeLe) envoyeLe.value = String(Date.now());
+
     const d = new FormData(form);
     const action = form.getAttribute('action');
     if (!action) return ouvrirMessagerie(d);
+
+    if (form.dataset.turnstile && !String(d.get('cf-turnstile-response') || '').trim()) {
+      afficher('Merci de confirmer que vous n’êtes pas un robot.', true);
+      return;
+    }
 
     const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (bouton) bouton.disabled = true;
     try {
       const r = await fetch(action, { method: 'POST', body: d });
       if (r.status === 404 || r.status === 405) return ouvrirMessagerie(d);
-      const res = (await r.json().catch(() => ({}))) as { ok?: boolean };
+      const res = (await r.json().catch(() => ({}))) as { ok?: boolean; erreur?: string };
+      if (res.erreur === 'delai') {
+        afficher('Merci de patienter quelques secondes après l’ouverture de la page, puis de renvoyer le formulaire.', true);
+        return;
+      }
       if (!r.ok || !res.ok) throw new Error();
       form.reset();
+      if (chargeLe) chargeLe.value = String(Date.now());
+      reinitialiserTurnstile();
       afficher('Merci, votre demande est bien envoyée. Nous vous recontactons sous un jour ouvré.');
     } catch {
+      reinitialiserTurnstile();
       afficher(`L’envoi n’a pas abouti. Écrivez-nous directement à ${form.dataset.email}.`, true);
     } finally {
       if (bouton) bouton.disabled = false;

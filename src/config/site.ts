@@ -11,7 +11,7 @@ export const site = {
   anneeCreation: 1993, // société créée le 4 janvier 1993
   contact: {
     email: 'contact@miroir.fr',
-    telephone: '06 70 36 58 75',
+    telephone: '06 48 67 08 91',
     ville: '', // À COMPLÉTER, ex. 'Lyon'
     // Lien de prise de rendez-vous (Cal.com, Calendly...). Laisser vide pour le masquer.
     rendezVous: '',
