@@ -52,7 +52,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         </p>
         {turnstileSiteKey && (
           <div class="sm:col-span-2">
-            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="fr" data-theme="light"></div>
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="fr" data-theme="light" data-appearance="interaction-only"></div>
           </div>
         )}
         <div class="sm:col-span-2">
